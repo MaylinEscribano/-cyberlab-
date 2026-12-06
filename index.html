@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CYBERLAB: plataforma educativa para aprender ciberseguridad. Para estudiantes de 10.º a 12.º grado.">
+  <title>CYBERLAB · Aprende a proteger tu mundo digital</title>
+  <link rel="icon" href="recursos/imagenes/logo.svg" type="image/svg+xml">
+
+  <!-- Bootstrap e íconos desde CDN, con verificación de integridad (SRI) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<!-- data-pagina y data-raiz le dicen a principal.js qué página es y dónde está la raíz del sitio -->
+<body class="cl-app" data-pagina="inicio" data-raiz=".">
+
+  <!-- Encabezado y menú: los genera js/principal.js (igual en todas las páginas) -->
+  <header id="cl-encabezado" class="cl-encabezado sticky-top"></header>
+
+  <main id="contenido-principal" tabindex="-1">
+
+    <!-- 1. PRESENTACIÓN + PANEL DEL ESTUDIANTE -->
+    <section class="cl-hero" aria-labelledby="titulo-principal">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="cl-eyebrow">Plataforma educativa · 10.º a 12.º grado</p>
+            <h1 id="titulo-principal" class="display-4 mb-4">
+              Aprende a proteger tu <span class="cl-resaltado">mundo digital</span>
+            </h1>
+            <p class="lead mb-4">
+              Detecta amenazas, protege tus cuentas, cuida tu identidad y aprende a reaccionar
+              ante un ciberataque con lecciones cortas, casos simulados y retos.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a id="cl-btn-continuar" class="btn btn-cl btn-lg" href="modulos/modulo1.html">
+                Comenzar: Módulo 1 <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+              </a>
+              <a class="btn btn-outline-light btn-lg" href="#modulos">Ver módulos</a>
+            </div>
+            <ul class="cl-hero-datos">
+              <li><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>4 módulos</li>
+              <li><i class="bi bi-chat-square-text" aria-hidden="true"></i>Casos simulados</li>
+              <li><i class="bi bi-award" aria-hidden="true"></i>Puntos e insignias</li>
+            </ul>
+          </div>
+
+          <div class="col-lg-5">
+            <!-- Panel del agente: progreso, puntos, nivel e insignias (lo llena principal.js) -->
+            <div id="cl-panel" class="cl-panel" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MÓDULOS -->
+    <section id="modulos" class="py-5" aria-labelledby="titulo-modulos">
+      <div class="container">
+        <div class="cl-encabezado-seccion">
+          <p class="cl-eyebrow cl-eyebrow--oscuro">Ruta de aprendizaje</p>
+          <h2 id="titulo-modulos">Cuatro módulos, una misión</h2>
+          <p class="text-secondary mb-0">
+            Puedes avanzar en orden o empezar por el tema que más necesites. Cada módulo tiene
+            una lección corta y una actividad práctica que suma puntos.
+          </p>
+        </div>
+        <!-- Tarjetas de los módulos: se generan desde CONFIG.modulos en principal.js -->
+        <div id="cl-lista-modulos" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- 3. OBJETIVO Y METODOLOGÍA -->
+    <section id="objetivos" class="py-5 bg-white border-top border-bottom" aria-labelledby="titulo-objetivo">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <p class="cl-eyebrow cl-eyebrow--oscuro">¿Para qué?</p>
+            <h2 id="titulo-objetivo" class="fw-bold mb-3">Objetivo general</h2>
+            <p class="cl-objetivo">
+              Fortalecer los conocimientos y las habilidades de los estudiantes de educación media en
+              materia de ciberseguridad, mediante contenidos didácticos, simulaciones y actividades
+              gamificadas que promuevan la prevención de amenazas y la protección de la información personal.
+            </p>
+          </div>
+          <div class="col-lg-7">
+            <p class="cl-eyebrow cl-eyebrow--oscuro">¿Cómo?</p>
+            <h2 class="fw-bold mb-3">Así aprenderás</h2>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="cl-card cl-paso">
+                  <span class="cl-paso-num" aria-hidden="true">01</span>
+                  <div><h3>Aprende</h3><p>Lecciones breves con ejemplos de la vida diaria.</p></div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="cl-card cl-paso">
+                  <span class="cl-paso-num" aria-hidden="true">02</span>
+                  <div><h3>Practica</h3><p>Casos simulados y desafíos con retroalimentación.</p></div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="cl-card cl-paso">
+                  <span class="cl-paso-num" aria-hidden="true">03</span>
+                  <div><h3>Demuestra</h3><p>Resuelve el caso final y gana tus insignias.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LOGROS Y PERFIL -->
+    <section id="logros" class="py-5" aria-labelledby="titulo-logros">
+      <div class="container">
+        <div class="cl-encabezado-seccion">
+          <p class="cl-eyebrow cl-eyebrow--oscuro">Sistema de logros</p>
+          <h2 id="titulo-logros">Tus insignias</h2>
+          <p class="text-secondary mb-0">
+            Completa actividades para ganar puntos y subir de nivel. Cada módulo terminado desbloquea una insignia.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <!-- Insignias: las genera principal.js -->
+            <div id="cl-lista-insignias" class="row g-3"></div>
+          </div>
+
+          <div class="col-lg-4">
+            <div id="perfil" class="cl-card p-4">
+              <h3 class="h5 fw-bold"><i class="bi bi-incognito me-2" aria-hidden="true"></i>Tu alias de agente</h3>
+              <p class="small text-secondary">
+                Elige un alias para tu panel. <strong>No uses tu nombre real</strong>:
+                proteger tus datos también es parte del entrenamiento.
+              </p>
+              <form id="cl-form-alias" class="d-flex gap-2" novalidate>
+                <label for="cl-alias" class="visually-hidden">Alias</label>
+                <input id="cl-alias" class="form-control" type="text" maxlength="20" autocomplete="off"
+                       placeholder="Ej.: Halcón07" aria-describedby="cl-alias-ayuda">
+                <button class="btn btn-cl" type="submit">Guardar</button>
+              </form>
+              <p id="cl-alias-ayuda" class="small mt-2 mb-0" role="status"></p>
+              <hr>
+              <p class="small text-secondary mb-2">
+                Tu progreso se guarda solo en este navegador. No se envía a ningún servidor.
+              </p>
+              <button id="cl-btn-reiniciar" type="button" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Reiniciar progreso
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página: lo genera js/principal.js -->
+  <footer id="cl-pie" class="cl-pie"></footer>
+
+  <noscript>
+    <p class="container py-3">CYBERLAB necesita JavaScript activado para mostrar los módulos y tu progreso.</p>
+  </noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/principal.js"></script>
+</body>
+</html>

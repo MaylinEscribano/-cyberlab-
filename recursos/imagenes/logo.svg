@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CYBERLAB">
+  <path d="M32 4 9 12.5v16.8C9 44.1 18.8 55 32 60c13.2-5 23-15.9 23-30.7V12.5L32 4z"
+        fill="#132a41" stroke="#2dd4bf" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="27" r="6.5" fill="#2dd4bf"/>
+  <path d="M29 31h6l2 12H27z" fill="#2dd4bf"/>
+</svg>
