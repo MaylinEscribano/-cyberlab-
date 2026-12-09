@@ -1,47 +1,41 @@
 /* =============================================================
    MÓDULO 1 · actividad.js — Integrante 1 (Pedagogía y contenido)
-   -------------------------------------------------------------
-   ESTO ES UN EJEMPLO: muestra cómo se conecta una actividad con
-   la plataforma. Reemplázalo por tu actividad real
-   (Detector de phishing), pero conserva estas llamadas:
-
-     CyberLab.registrarActividad('id', { puntaje, total });
-     CyberLab.mostrarResultado({ titulo, mensaje, tipo });
-     CyberLab.completarModulo();   // cuando el estudiante termine
-
-   Todas las funciones están explicadas en LEEME.md (API CyberLab).
+   Actividad: Detector de Phishing (3 rondas)
    ============================================================= */
 (function () {
   'use strict';
 
-  /* ---------- Datos del ejemplo (todo es ficticio) ---------- */
-  const EJEMPLO = {
-    id: 'ejemplo-detector',
-    contexto: 'Te llega este SMS a las 11:48 p. m.:',
-    mensaje: {
-      remitente: 'BancoEjemplo',
-      texto: 'BancoEjemplo: Detectamos un acceso inusual. Tu cuenta será BLOQUEADA en 2 horas. Verifica tus datos aquí: http://bancoejemplo-verifica.xyz/login'
+  // Datos de los mensajes simulados
+  const mensajes = [
+    {
+      id: 'msg1',
+      remitente: 'Banco Nacional',
+      texto: 'Estimado cliente, hemos detectado un cargo sospechoso en su cuenta. Ingrese a este enlace para validar su identidad y evitar el bloqueo: http://banconacional-seguro.xyz/login',
+      esFraudulento: true,
+      explicacion: '¡Correcto! Los bancos nunca te envían enlaces con dominios extraños (.xyz) ni te presionan a actuar en minutos. Es un intento de Phishing.'
     },
-    pregunta: '¿Qué tipo de mensaje es?',
-    opciones: [
-      {
-        texto: 'Legítimo: el banco me está protegiendo',
-        correcta: false,
-        explicacion: 'Cuidado: un banco real no te presiona con plazos de horas ni te pide verificar datos desde un enlace. La urgencia y el dominio extraño (.xyz) son señales de phishing.'
-      },
-      {
-        texto: 'Phishing: crea urgencia y usa un enlace sospechoso',
-        correcta: true,
-        explicacion: '¡Bien detectado! La amenaza de bloqueo busca que actúes sin pensar y el enlace no es el sitio oficial. Ante la duda, escribe tú mismo la dirección oficial o llama al banco.'
-      }
-    ]
-  };
+    {
+      id: 'msg2',
+      remitente: 'Docente de Matemáticas',
+      texto: 'Hola, recuerda que la entrega del proyecto es el viernes. Puedes subirlo a la plataforma virtual como siempre. Saludos.',
+      esFraudulento: false,
+      explicacion: '¡Exacto! No hay urgencia extrema, no pide datos raros y el enlace (implícito en plataforma) es seguro. Es un mensaje legítimo.'
+    },
+    {
+      id: 'msg3',
+      remitente: 'Soporte de Instagram',
+      texto: 'Tu cuenta ha sido reportada por infringir derechos de autor. Tienes 2 horas para apelar o será eliminada. Haz clic aquí: http://instagrarn-appeal.com',
+      esFraudulento: true,
+      explicacion: '¡Bien visto! El dominio dice "instagrarn" (con "rn" en vez de "m"). Es una suplantación de identidad clásica para robarte la contraseña.'
+    }
+  ];
 
-  /* ---------- Dibujar la actividad ---------- */
+  let indiceActual = 0;
+  let aciertos = 0;
   const zona = document.getElementById('m1-actividad');
   if (!zona) return;
 
-  // Creamos los elementos con textContent: el texto nunca se interpreta como HTML
+  // Función auxiliar para crear elementos
   function crear(etiqueta, clase, texto) {
     const el = document.createElement(etiqueta);
     if (clase) el.className = clase;
@@ -49,66 +43,113 @@
     return el;
   }
 
-  zona.appendChild(crear('p', '', EJEMPLO.contexto));
+  // Iniciar el juego
+  function mostrarMensaje() {
+    zona.innerHTML = ''; // Limpiar zona
+    
+    if (indiceActual >= mensajes.length) {
+      finalizarJuego();
+      return;
+    }
 
-  if (EJEMPLO.mensaje) {
+    const data = mensajes[indiceActual];
+
+    // Indicador de progreso
+    const progreso = crear('p', 'text-muted small mb-1 fw-bold', `Mensaje ${indiceActual + 1} de ${mensajes.length}`);
+    zona.appendChild(progreso);
+
+    // Burbuja del mensaje
     const burbuja = crear('div', 'cl-mensaje-simulado');
     const remitente = crear('div', 'cl-mensaje-remitente');
-    const icono = crear('i', 'bi bi-chat-dots');
+    const icono = crear('i', 'bi bi-envelope-fill');
     icono.setAttribute('aria-hidden', 'true');
-    remitente.append(icono, crear('span', '', EJEMPLO.mensaje.remitente), crear('span', 'cl-ficticio', 'FICTICIO'));
-    burbuja.append(remitente, crear('p', 'mb-0', EJEMPLO.mensaje.texto));
+    remitente.append(icono, crear('span', '', data.remitente), crear('span', 'cl-ficticio', 'FICTICIO'));
+    
+    burbuja.append(remitente, crear('p', 'mb-0 mt-2', data.texto));
     zona.appendChild(burbuja);
+
+    // Botones
+    const botonesDiv = crear('div', 'd-flex gap-2 mt-3');
+    const btnLegitimo = crear('button', 'btn btn-success px-4', 'Es Legítimo');
+    const btnFraudulento = crear('button', 'btn btn-danger px-4', 'Es Fraude');
+    
+    btnLegitimo.type = 'button';
+    btnFraudulento.type = 'button';
+
+    btnLegitimo.addEventListener('click', () => evaluar(data.esFraudulento === false, btnLegitimo, btnFraudulento, data));
+    btnFraudulento.addEventListener('click', () => evaluar(data.esFraudulento === true, btnLegitimo, btnFraudulento, data));
+
+    botonesDiv.append(btnLegitimo, btnFraudulento);
+    zona.appendChild(botonesDiv);
+
+    // Contenedor para la retroalimentación
+    const feedback = crear('div', 'mt-3');
+    feedback.id = 'm1-feedback';
+    feedback.hidden = true;
+    zona.appendChild(feedback);
   }
 
-  const pregunta = crear('p', 'fw-semibold mb-2', EJEMPLO.pregunta);
-  pregunta.id = 'm1-pregunta';
-  zona.appendChild(pregunta);
+  // Evaluar respuesta
+  function evaluar(esCorrecta, btn1, btn2, data) {
+    // Deshabilitar botones
+    btn1.disabled = true;
+    btn2.disabled = true;
 
-  const opciones = crear('div', 'cl-opciones');
-  opciones.setAttribute('role', 'group');
-  opciones.setAttribute('aria-labelledby', 'm1-pregunta');
-  zona.appendChild(opciones);
+    const feedback = document.getElementById('m1-feedback');
+    feedback.hidden = false;
 
-  const reintentar = crear('button', 'btn btn-outline-secondary btn-sm', 'Intentar de nuevo');
-  reintentar.type = 'button';
-  reintentar.hidden = true;
-  zona.appendChild(reintentar);
+    if (esCorrecta) {
+      aciertos++;
+      feedback.className = 'alert alert-success mt-3';
+      feedback.innerHTML = `<strong>¡Correcto!</strong> ${data.explicacion}`;
+    } else {
+      feedback.className = 'alert alert-danger mt-3';
+      feedback.innerHTML = `<strong>Incorrecto.</strong> ${data.explicacion}`;
+    }
 
-  EJEMPLO.opciones.forEach((opcion) => {
-    const boton = crear('button', 'cl-opcion', opcion.texto);
-    boton.type = 'button';
-    boton.addEventListener('click', () => responder(opcion, boton));
-    opciones.appendChild(boton);
-  });
+    // Botón para siguiente
+    const btnSiguiente = crear('button', 'btn btn-cl-modulo mt-3', 'Siguiente mensaje');
+    btnSiguiente.type = 'button';
+    btnSiguiente.addEventListener('click', () => {
+      indiceActual++;
+      mostrarMensaje();
+    });
+    
+    feedback.appendChild(btnSiguiente);
+  }
 
-  /* ---------- Responder ---------- */
-  function responder(opcion, boton) {
-    opciones.querySelectorAll('button').forEach((b) => { b.disabled = true; });
-    boton.classList.add(opcion.correcta ? 'cl-opcion--correcta' : 'cl-opcion--incorrecta');
+  // Finalizar
+  function finalizarJuego() {
+    const total = mensajes.length;
+    
+    // 1. Registrar puntos en la plataforma
+    CyberLab.registrarActividad('detector-phishing', { puntaje: aciertos, total: total });
 
-    // 1) Registrar el resultado: la plataforma calcula y guarda los puntos
-    CyberLab.registrarActividad(EJEMPLO.id, { puntaje: opcion.correcta ? 1 : 0, total: 1 });
-
-    // 2) Retroalimentación para el estudiante
+    // 2. Mensaje de resultado
+    let tipo = aciertos === total ? 'exito' : (aciertos > 0 ? 'info' : 'error');
+    let mensaje = `Has acertado ${aciertos} de ${total} mensajes.`;
+    
     CyberLab.mostrarResultado({
-      titulo: opcion.correcta ? '¡Correcto!' : 'Revisa esto',
-      mensaje: opcion.explicacion,
-      tipo: opcion.correcta ? 'exito' : 'error'
+      titulo: 'Misión completada',
+      mensaje: mensaje,
+      tipo: tipo
     });
 
-    // 3) Completar el módulo. En tu actividad real, llámalo cuando
-    //    el estudiante termine todo lo que pide tu módulo.
-    if (opcion.correcta) CyberLab.completarModulo();
-    else reintentar.hidden = false;
+    // 3. Completar el módulo (da los puntos extra y la insignia)
+    CyberLab.completarModulo();
+
+    // 4. Mostrar pantalla final en la zona
+    zona.innerHTML = `
+      <div class="text-center py-4">
+        <i class="bi bi-shield-check text-success" style="font-size: 3rem;"></i>
+        <h3 class="mt-3">¡Entrenamiento superado!</h3>
+        <p class="text-muted">Has identificado <strong>${aciertos} de ${total}</strong> amenazas correctamente.</p>
+        <button class="btn btn-outline-secondary mt-2" onclick="window.location.reload()">Volver a intentar</button>
+      </div>
+    `;
   }
 
-  reintentar.addEventListener('click', () => {
-    opciones.querySelectorAll('button').forEach((b) => {
-      b.disabled = false;
-      b.classList.remove('cl-opcion--correcta', 'cl-opcion--incorrecta');
-    });
-    reintentar.hidden = true;
-    opciones.querySelector('button').focus();
-  });
+  // Arrancar
+  mostrarMensaje();
+
 })();
