@@ -20,8 +20,8 @@
   MÓDULO 2 · Protege tus cuentas
   Responsable: Integrante 2 (Desarrollo interactivo)
 
-  Este archivo es TUYO. Reemplaza cada bloque "PENDIENTE"
-  (los recuadros con borde punteado) por tu contenido.
+  Este archivo contiene la lección y la estructura de las actividades
+  del Módulo 2. La lógica interactiva se encuentra en actividad.js.
   ▸ El título del módulo, el menú y el pie ya los pone la plataforma:
     aquí va solo el contenido.
   ▸ Para probar: abre este archivo directamente ("modo prueba") o
@@ -46,59 +46,114 @@
     <section id="objetivos" class="cl-seccion" aria-labelledby="titulo-objetivos">
       <h2 class="cl-seccion-titulo" id="titulo-objetivos"><i class="bi bi-bullseye" aria-hidden="true"></i>Objetivos de aprendizaje</h2>
       <p>Al terminar este módulo podrás:</p>
-      <div class="cl-pendiente">3 o 4 objetivos con verbos que se puedan comprobar: identificar, explicar, aplicar, decidir…</div>
+      <ul class="m2-objetivos">
+        <li>Explicar por qué es importante proteger las cuentas y reconocer algunos riesgos de seguridad.</li>
+        <li>Identificar prácticas que ayudan a crear y mantener contraseñas seguras y diferentes para cada cuenta.</li>
+        <li>Describir cómo la autenticación multifactor (MFA) agrega una capa de protección.</li>
+        <li>Elegir acciones seguras ante una solicitud de acceso inesperada o un problema para recuperar una cuenta.</li>
+      </ul>
     </section>
 
     <!-- ===== LECCIÓN ===== -->
     <section id="leccion" class="cl-seccion" aria-labelledby="titulo-leccion">
       <h2 class="cl-seccion-titulo" id="titulo-leccion"><i class="bi bi-book" aria-hidden="true"></i>Lección</h2>
 
+      <article class="cl-tema m2-introduccion" id="introduccion">
+        <h3>Antes de empezar: ¿por qué proteger tus cuentas?</h3>
+        <p>Una cuenta digital puede dar acceso a conversaciones, archivos, juegos, tareas o información personal. Protegerla ayuda a mantener el control sobre lo que compartes y sobre las acciones que se realizan con tu identidad.</p>
+        <p>Si alguien consigue entrar, podría hacerse pasar por ti, cambiar información o intentar acceder a otras cuentas. El riesgo aumenta cuando reutilizas la misma contraseña en varios servicios: si una de esas contraseñas queda expuesta, las demás cuentas que la usan también pueden estar en peligro.</p>
+        <p>La buena noticia es que varias medidas sencillas reducen el riesgo: usar contraseñas distintas, activar la autenticación multifactor cuando esté disponible y desconfiar de solicitudes de acceso que no iniciaste. En este módulo practicarás cómo tomar esas decisiones sin usar cuentas ni datos reales.</p>
+      </article>
+
       <article class="cl-tema" id="tema-1">
         <h3>1. Creación de contraseñas seguras</h3>
-        <div class="cl-pendiente">Explicación breve (2–4 párrafos cortos), un ejemplo de la vida diaria y una recomendación de seguridad.</div>
+        <p>Una contraseña funciona como una llave para entrar a una cuenta. Conviene que sea larga, difícil de adivinar y diferente para cada servicio. Así, si una cuenta se ve comprometida, las demás no quedan expuestas por usar la misma clave.</p>
+        <p>Si necesitas recordarla, puedes crear una frase larga con varias palabras elegidas al azar y sin relación entre sí. También puedes usar un gestor de contraseñas para generar y guardar claves únicas. Evita basarlas en datos que otras personas podrían conocer o encontrar, como tu nombre, fecha de nacimiento, escuela o equipo favorito.</p>
+        <p><strong>Errores comunes:</strong> usar una secuencia como números consecutivos, repetir una misma clave en varias cuentas, o cambiar solo una letra por un símbolo en una palabra muy conocida. Esos patrones son fáciles de probar automáticamente.</p>
+        <p><strong>Ejemplo ficticio:</strong> si usas la misma contraseña en un juego y en tu correo, una filtración del juego podría ayudar a alguien a intentar entrar también al correo. Si cada cuenta tiene una clave diferente, el problema queda más limitado.</p>
+        <div class="cl-consejo mt-3">
+          <i class="bi bi-shield-lock" aria-hidden="true"></i>
+          <p class="mb-0"><strong>Recomendación:</strong> usa claves únicas; activa la verificación en dos pasos en tus cuentas importantes y nunca compartas tus contraseñas. Los ejemplos de esta lección son educativos: no los copies como claves reales.</p>
+        </div>
       </article>
 
       <article class="cl-tema" id="tema-2">
         <h3>2. Autenticación multifactor (MFA)</h3>
-        <div class="cl-pendiente">Explicación breve (2–4 párrafos cortos), un ejemplo de la vida diaria y una recomendación de seguridad.</div>
+        <p>La autenticación multifactor, o MFA, pide más de una prueba para confirmar que eres tú. Las pruebas pueden pertenecer a categorías distintas: algo que sabes (como una contraseña), algo que tienes (como una llave de seguridad) o algo que eres (como una huella). Escribir dos contraseñas no equivale a usar dos factores distintos.</p>
+        <p>Por ejemplo, después de escribir tu contraseña, una cuenta puede pedir un código de una aplicación autenticadora o una confirmación en un dispositivo que ya registraste. Esa segunda comprobación ayuda a proteger la cuenta si alguien descubre la contraseña, aunque no sustituye la necesidad de mantenerla segura.</p>
+        <p><strong>Ejemplo ficticio:</strong> recibes una solicitud de aprobación cuando no estás intentando entrar. No la apruebes para “quitarla de la pantalla”: podría ser un intento de acceso de otra persona.</p>
+        <div class="cl-consejo mt-3">
+          <i class="bi bi-shield-check" aria-hidden="true"></i>
+          <p class="mb-0"><strong>Recomendación:</strong> activa MFA en las cuentas importantes. Si puedes elegir, prefiere una llave de seguridad o una aplicación autenticadora; nunca compartas códigos y rechaza solicitudes que no iniciaste.</p>
+        </div>
       </article>
 
       <article class="cl-tema" id="tema-3">
         <h3>3. Protección de cuentas personales</h3>
-        <div class="cl-pendiente">Explicación breve (2–4 párrafos cortos), un ejemplo de la vida diaria y una recomendación de seguridad.</div>
+        <p>Empieza por proteger tu correo principal: a menudo se utiliza para restablecer el acceso a otras cuentas. Usa una contraseña exclusiva y activa MFA. Mantén actualizados el sistema y las aplicaciones, y bloquea tus dispositivos cuando no los estés usando.</p>
+        <p>Antes de iniciar sesión, revisa que estés en la aplicación o dirección oficial del servicio. Desconfía de mensajes inesperados que te apuren, pidan tu contraseña o un código, o te envíen a un enlace extraño. No tienes que abrir el enlace para comprobarlo: puedes entrar por tu cuenta al sitio o la aplicación oficial.</p>
+        <p><strong>Ejemplo ficticio:</strong> en una computadora compartida, no guardes la contraseña; al terminar, cierra la sesión y comprueba que la cuenta ya no esté abierta. En tus propios dispositivos, revisa de vez en cuando las sesiones activas y cierra las que no reconozcas.</p>
       </article>
 
       <article class="cl-tema" id="tema-4">
         <h3>4. Recuperación y seguridad de accesos</h3>
-        <div class="cl-pendiente">Explicación breve (2–4 párrafos cortos), un ejemplo de la vida diaria y una recomendación de seguridad.</div>
+        <p>Configura las opciones de recuperación desde los ajustes oficiales de la cuenta y mantén actualizado el correo o teléfono de recuperación. Si el servicio ofrece códigos de respaldo, guárdalos en un lugar privado y seguro, separado de la sesión que protegen; no los publiques ni los compartas.</p>
+        <p>Si sospechas que alguien entró, no apruebes solicitudes inesperadas ni respondas al mensaje sospechoso. Desde un dispositivo confiable, entra directamente al servicio oficial, cambia la contraseña, cierra las sesiones que no reconozcas y revisa los datos de recuperación y las aplicaciones conectadas. Para una cuenta escolar, avisa al personal de soporte o a una persona adulta de confianza.</p>
+        <p><strong>Ejemplo ficticio:</strong> si pierdes un teléfono, utiliza el proceso de recuperación oficial del servicio. No entregues un código de respaldo a alguien que te contacte diciendo que te ayudará.</p>
       </article>
 
-      <div class="cl-pendiente mt-4">
-        Recurso visual (imagen o esquema). Guárdalo en <code>recursos/imagenes/</code> con el prefijo <code>m2-</code> y enlázalo así:
-        <code>&lt;img src="../../recursos/imagenes/m2-pasos-mfa.png" alt="Describe la imagen" class="img-fluid rounded"&gt;</code>
+      <div class="m2-rutina" aria-labelledby="m2-rutina-titulo">
+        <h3 id="m2-rutina-titulo">Una rutina sencilla para cuidar tus cuentas</h3>
+        <div class="m2-rutina-grid">
+          <article class="m2-rutina-paso">
+            <i class="bi bi-key" aria-hidden="true"></i>
+            <h4>Usa claves únicas</h4>
+            <p>Una contraseña distinta para cada cuenta importante.</p>
+          </article>
+          <article class="m2-rutina-paso">
+            <i class="bi bi-phone" aria-hidden="true"></i>
+            <h4>Activa MFA</h4>
+            <p>Agrega una comprobación extra cuando el servicio lo permita.</p>
+          </article>
+          <article class="m2-rutina-paso">
+            <i class="bi bi-eye" aria-hidden="true"></i>
+            <h4>Revisa antes de actuar</h4>
+            <p>Usa los canales oficiales y rechaza solicitudes que no iniciaste.</p>
+          </article>
+        </div>
       </div>
 
       <div class="cl-consejo mt-4">
         <i class="bi bi-lightbulb" aria-hidden="true"></i>
-        <p class="mb-0"><strong>Consejo de seguridad:</strong> Usa una contraseña distinta para cada cuenta importante. Un gestor de contraseñas te ayuda a recordarlas todas.</p>
+        <p class="mb-0"><strong>Consejo de seguridad:</strong> protege primero tu correo principal, porque puede servir para recuperar otras cuentas. Un gestor de contraseñas puede ayudarte a mantener claves únicas.</p>
       </div>
     </section>
 
     <!-- ===== ACTIVIDAD ===== -->
     <section id="actividad" class="cl-seccion" aria-labelledby="titulo-actividad">
-      <h2 class="cl-seccion-titulo" id="titulo-actividad"><i class="bi bi-controller" aria-hidden="true"></i>Actividad: Simulador de seguridad de cuentas</h2>
-      <div class="cl-pendiente">
-        Esta pregunta es un EJEMPLO que muestra cómo se conecta una actividad con la plataforma
-        (puntos, insignia y módulo completado). Reemplázala por tu actividad real en <code>actividad.js</code>.
+      <h2 class="cl-seccion-titulo" id="titulo-actividad"><i class="bi bi-controller" aria-hidden="true"></i>Actividades: practica y comprueba lo aprendido</h2>
+      <p>Completa el simulador, resuelve el escenario de MFA y aprueba la evaluación para finalizar el módulo.</p>
+      <div class="cl-consejo m2-privacidad">
+        <i class="bi bi-shield-lock" aria-hidden="true"></i>
+        <p class="mb-0"><strong>Privacidad:</strong> todas las situaciones son ficticias. En el simulador escribe solo una contraseña inventada; nunca uses una contraseña real ni información personal. El código la analiza en esta página y no la envía a CYBERLAB ni la guarda en el progreso del estudiante.</p>
       </div>
       <!-- actividad.js dibuja la actividad dentro de este contenedor -->
-      <div id="m2-actividad" class="mt-3"></div>
+      <div id="m2-actividad" class="m2-actividades mt-3" role="region" aria-label="Actividades del módulo 2"></div>
     </section>
 
     <!-- ===== FUENTES ===== -->
     <section id="fuentes" class="cl-seccion" aria-labelledby="titulo-fuentes">
       <h2 class="cl-seccion-titulo" id="titulo-fuentes"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>Fuentes y recursos</h2>
-      <div class="cl-pendiente">Fuentes consultadas en formato APA 7 y enlaces recomendados para el estudiante.</div>
+      <p>Fuentes de consulta para seguir aprendiendo. Se indica la fecha de publicación cuando está disponible; para las páginas sin fecha visible, se incluye la fecha de consulta.</p>
+      <ul class="m2-fuentes">
+        <li>Instituto Nacional de Ciberseguridad. (2024, 28 de febrero). <em>¿Contraseñas seguras? Te explicamos cómo conseguirlo</em>. <a href="https://www.incibe.es/ciudadania/blog/contrasenas-seguras-te-explicamos-como-conseguirlo" target="_blank" rel="noopener noreferrer">INCIBE</a>.</li>
+        <li>Instituto Nacional de Ciberseguridad. (2018, 3 de mayo). <em>Desempolvando políticas de seguridad: las contraseñas</em>. <a href="https://www.incibe.es/empresas/blog/desempolvando-politicas-seguridad-las-contrasenas" target="_blank" rel="noopener noreferrer">INCIBE</a>.</li>
+        <li>Google. Recuperado el 9 de diciembre de 2026. <em>Crear una contraseña segura y proteger mejor la cuenta</em>. <a href="https://support.google.com/accounts/answer/32040?hl=es" target="_blank" rel="noopener noreferrer">Ayuda de Cuenta de Google</a>.</li>
+        <li>Google. Recuperado el 9 de diciembre de 2026. <em>Activar la verificación en dos pasos</em>. <a href="https://support.google.com/accounts/answer/185839?hl=es" target="_blank" rel="noopener noreferrer">Ayuda de Cuenta de Google</a>.</li>
+        <li>Google. Recuperado el 9 de diciembre de 2026. <em>Proteger mejor tu cuenta</em>. <a href="https://support.google.com/accounts/answer/46526?hl=es" target="_blank" rel="noopener noreferrer">Ayuda de Cuenta de Google</a>.</li>
+        <li>Google. Recuperado el 9 de diciembre de 2026. <em>Cómo recuperar tu cuenta de Google o de Gmail</em>. <a href="https://support.google.com/accounts/answer/7682439?hl=es" target="_blank" rel="noopener noreferrer">Ayuda de Cuenta de Google</a>.</li>
+        <li>Microsoft. Recuperado el 9 de diciembre de 2026. <em>¿Qué es la autenticación multifactor (MFA)?</em>. <a href="https://www.microsoft.com/es-es/security/business/security-101/what-is-multifactor-authentication-mfa" target="_blank" rel="noopener noreferrer">Seguridad de Microsoft</a>.</li>
+      </ul>
     </section>
   </main>
 
