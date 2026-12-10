@@ -27,8 +27,7 @@
     publico: 'Estudiantes de 10.º a 12.º grado',
     curso: 'Proyecto Final · Informática Educativa',
     institucion: 'Universidad de Panamá',
-    // PENDIENTE: escribir los nombres reales del equipo
-    equipo: ['Integrante 1', 'Integrante 2', 'Integrante 3', 'Integrante 4'],
+    equipo: ['Juvenal González', 'José Abrego', 'Jose Medina', 'Maylin Escribano'],
 
     claveAlmacen: 'cyberlab.progreso.v1',
     puntosPorActividad: 20,   // si la actividad no indica sus propios puntos
@@ -82,7 +81,7 @@
         resumen: 'Aprende qué hacer, paso a paso, cuando una cuenta ha sido comprometida y cómo reportar el incidente.',
         temas: ['Qué hacer ante una cuenta comprometida', 'Reconocimiento de actividades sospechosas', 'Reporte de incidentes', 'Medidas básicas de recuperación y prevención'],
         actividad: 'Caso simulado: ayuda a recuperar una cuenta que ha sido comprometida.',
-        autor: 'Integrante 4 · Integración y evaluación',
+        autor: 'Maylin Escribano · Integración y evaluación',
         insignia: { id: 'modulo-4', nombre: 'Respuesta rápida', icono: 'bi-lightning-charge-fill' }
       }
     ]
