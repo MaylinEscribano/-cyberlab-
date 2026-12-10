@@ -54,7 +54,7 @@
   const elementosProgreso = {};
   [
     ['simulador', 'Simulador de contraseñas'],
-    ['mfa', 'Escenario de MFA'],
+    ['mfa', 'Práctica de MFA'],
     ['evaluacion', 'Evaluación final']
   ].forEach(([clave, nombre]) => {
     const elemento = crear('li', '', `${nombre}: pendiente`);
@@ -185,85 +185,237 @@
   tarjetaPassword.append(avisoPassword, formularioPassword, resultadoPassword);
   zona.appendChild(tarjetaPassword);
 
-  /* ---------- 2. Escenario de autenticación multifactor ---------- */
+  /* ---------- 2. Práctica guiada de autenticación multifactor ---------- */
   const tarjetaMfa = crearTarjeta(
     'm2-escenario-mfa',
-    '2. Escenario: una solicitud que no iniciaste',
-    'Situación ficticia: recibes en tu dispositivo una solicitud para aprobar un inicio de sesión, pero tú no estás intentando entrar.'
+    '2. Práctica guiada: protege una cuenta con MFA',
+    'Resuelve cinco situaciones ficticias. Lee la explicación de cada respuesta y avanza solo cuando elijas una acción segura. No uses cuentas ni datos reales.'
   );
-  const preguntaMfa = crear('p', 'fw-semibold', '¿Qué respuesta protege mejor la cuenta?');
-  preguntaMfa.id = 'm2-pregunta-mfa';
+  const escenariosMfa = [
+    {
+      situacion: 'Estás configurando la protección extra de una cuenta nueva.',
+      pregunta: '¿Qué opción representa dos factores de categorías distintas?',
+      opciones: [
+        {
+          texto: 'Una contraseña y un PIN que también recuerdas.',
+          correcta: false,
+          explicacion: 'Una contraseña y un PIN son ambos algo que sabes. Para MFA se combinan pruebas de categorías diferentes, como algo que sabes y algo que tienes.'
+        },
+        {
+          texto: 'Una contraseña y una confirmación en un dispositivo registrado.',
+          correcta: true,
+          explicacion: 'Correcto. La contraseña es algo que sabes y el dispositivo registrado es algo que tienes. Dos contraseñas no serían dos factores distintos.'
+        },
+        {
+          texto: 'La misma contraseña escrita dos veces.',
+          correcta: false,
+          explicacion: 'Repetir una prueba no agrega un factor nuevo. MFA combina pruebas de categorías distintas: algo que sabes, tienes o eres.'
+        }
+      ]
+    },
+    {
+      situacion: 'El servicio ofrece varios métodos para activar MFA.',
+      pregunta: '¿Cómo eliges una opción de protección?',
+      opciones: [
+        {
+          texto: 'Elegir una llave de seguridad o passkey si el servicio la admite; si no, una aplicación autenticadora u otra opción segura disponible.',
+          correcta: true,
+          explicacion: 'Bien. Las llaves de seguridad y passkeys resistentes al phishing son buenas opciones cuando están disponibles. Si no, elige una aplicación autenticadora u otra opción ofrecida y configura la recuperación.'
+        },
+        {
+          texto: 'Desactivar MFA porque una contraseña larga siempre basta.',
+          correcta: false,
+          explicacion: 'Una contraseña larga y única es importante, pero MFA agrega una barrera adicional si la contraseña queda expuesta. Actívala cuando el servicio lo permita.'
+        },
+        {
+          texto: 'Usar la misma contraseña como código de respaldo.',
+          correcta: false,
+          explicacion: 'Un código de respaldo no debe ser tu contraseña ni compartirse. Configura los métodos oficiales de MFA y guarda los códigos de respaldo de forma privada.'
+        }
+      ]
+    },
+    {
+      situacion: 'Tu dispositivo muestra una solicitud para aprobar un inicio de sesión, pero no estás intentando entrar.',
+      pregunta: '¿Qué haces?',
+      opciones: [
+        {
+          texto: 'Rechazarla y revisar la cuenta desde la aplicación o sitio oficial.',
+          correcta: true,
+          explicacion: 'Correcto. Rechaza solicitudes que no iniciaste. Entra por el canal oficial, cambia la contraseña si sospechas que alguien la conoce y revisa las sesiones activas.'
+        },
+        {
+          texto: 'Aprobarla para que dejen de aparecer avisos.',
+          correcta: false,
+          explicacion: 'No apruebes una solicitud inesperada: podrías estar autorizando el acceso de otra persona. Recházala y revisa tu cuenta por el canal oficial.'
+        },
+        {
+          texto: 'Dejar el aviso abierto y enviar una captura a quien te contacte.',
+          correcta: false,
+          explicacion: 'No compartas capturas, códigos ni detalles de solicitudes de acceso. Rechaza la solicitud y consulta la cuenta directamente en el sitio o aplicación oficial.'
+        }
+      ]
+    },
+    {
+      situacion: 'Recibes un mensaje o llamada de alguien que dice ser soporte y te pide el código de verificación.',
+      pregunta: '¿Cuál es la respuesta segura?',
+      opciones: [
+        {
+          texto: 'Compartirlo si la persona conoce tu nombre y el servicio que usas.',
+          correcta: false,
+          explicacion: 'Que alguien conozca datos sobre ti no demuestra que sea soporte. Un código puede permitir el acceso a tu cuenta: no lo compartas con nadie.'
+        },
+        {
+          texto: 'No compartir el código y contactar al servicio por sus canales oficiales si tienes dudas.',
+          correcta: true,
+          explicacion: 'Así es. Nunca compartas códigos MFA ni códigos de respaldo, aunque te los pida alguien que afirma ayudarte. Usa los canales oficiales que tú mismo buscas.'
+        },
+        {
+          texto: 'Enviar el código de respaldo en vez del código temporal.',
+          correcta: false,
+          explicacion: 'Los códigos de respaldo también permiten recuperar el acceso y son confidenciales. No compartas ningún código; verifica cualquier problema desde el servicio oficial.'
+        }
+      ]
+    },
+    {
+      situacion: 'Pierdes el teléfono que usabas para aprobar accesos y recibir códigos.',
+      pregunta: '¿Qué plan reduce el riesgo y te ayuda a recuperar el acceso?',
+      opciones: [
+        {
+          texto: 'Seguir usando cualquier enlace de recuperación que llegue por mensaje.',
+          correcta: false,
+          explicacion: 'Los mensajes inesperados pueden llevar a páginas falsas. Escribe la dirección oficial o abre la aplicación oficial y sigue su proceso de recuperación.'
+        },
+        {
+          texto: 'Usar el proceso oficial de recuperación, revocar el dispositivo perdido si es posible y configurar un nuevo método MFA.',
+          correcta: true,
+          explicacion: 'Correcto. Usa la recuperación oficial desde un dispositivo confiable, retira sesiones o dispositivos que ya no controlas y configura un nuevo método. Los códigos de respaldo deben guardarse en privado y por separado.'
+        },
+        {
+          texto: 'Pedir a otra persona que te preste su código MFA.',
+          correcta: false,
+          explicacion: 'Los códigos son personales y no deben compartirse. Recupera la cuenta mediante el proceso oficial del servicio o solicita ayuda a su soporte por canales verificados.'
+        }
+      ]
+    }
+  ];
+
+  const progresoMfa = crear('div', 'm2-mfa-progreso');
+  const estadoMfa = crear('p', 'm2-mfa-contador mb-2');
+  estadoMfa.id = 'm2-mfa-contador';
+  estadoMfa.setAttribute('aria-live', 'polite');
+  const barraMfa = crear('progress', 'm2-mfa-barra');
+  barraMfa.max = escenariosMfa.length;
+  barraMfa.value = 0;
+  barraMfa.setAttribute('aria-label', 'Progreso de la práctica de MFA');
+
+  const situacionMfa = crear('p', 'm2-mfa-situacion');
+  const preguntaMfa = crear('h4', 'm2-mfa-pregunta');
   const opcionesMfa = crear('div', 'cl-opciones m2-opciones');
   opcionesMfa.setAttribute('role', 'group');
   opcionesMfa.setAttribute('aria-labelledby', preguntaMfa.id);
-
-  const respuestaMfa = crear('p', 'm2-estado');
+  const respuestaMfa = crear('p', 'm2-estado m2-mfa-respuesta');
   respuestaMfa.id = 'm2-respuesta-mfa';
   respuestaMfa.setAttribute('role', 'status');
   respuestaMfa.setAttribute('aria-live', 'polite');
 
-  const reintentarMfa = crear('button', 'btn btn-outline-secondary btn-sm');
+  const accionesMfa = crear('div', 'm2-acciones');
+  const reintentarMfa = crear('button', 'btn btn-outline-secondary btn-sm', 'Elegir otra respuesta');
   reintentarMfa.type = 'button';
-  reintentarMfa.textContent = 'Intentar de nuevo';
   reintentarMfa.hidden = true;
+  const continuarMfa = crear('button', 'btn btn-cl-modulo', 'Continuar');
+  continuarMfa.type = 'button';
+  continuarMfa.hidden = true;
+  accionesMfa.append(reintentarMfa, continuarMfa);
 
-  const opcionesEscenario = [
-    {
-      texto: 'Aprobar la solicitud para dejar de recibir avisos.',
-      correcta: false,
-      explicacion: 'No apruebes una solicitud que no iniciaste. La aprobación podría permitir que otra persona entre.'
-    },
-    {
-      texto: 'Compartir el código con quien dice ser soporte técnico.',
-      correcta: false,
-      explicacion: 'Nunca compartas códigos de verificación. El soporte legítimo no necesita que le entregues el código para entrar por ti.'
-    },
-    {
-      texto: 'Rechazarla, no compartir códigos y revisar la cuenta desde el sitio o la aplicación oficial.',
-      correcta: true,
-      explicacion: 'Correcto. Rechaza la solicitud inesperada. Desde un dispositivo confiable, entra por el canal oficial, cambia la contraseña si sospechas que está expuesta y revisa las sesiones activas.'
-    }
-  ];
+  let escenarioActual = 0;
+  let erroresEnEscenario = 0;
+  let erroresTotales = 0;
+  let aciertosAlPrimerIntento = 0;
 
-  function reiniciarMfa() {
+  function mostrarEscenarioMfa() {
+    const escenario = escenariosMfa[escenarioActual];
+    estadoMfa.textContent = `Situación ${escenarioActual + 1} de ${escenariosMfa.length}`;
+    barraMfa.value = escenarioActual;
+    situacionMfa.textContent = escenario.situacion;
+    preguntaMfa.textContent = escenario.pregunta;
+    preguntaMfa.id = `m2-pregunta-mfa-${escenarioActual + 1}`;
+    opcionesMfa.setAttribute('aria-labelledby', preguntaMfa.id);
+    respuestaMfa.textContent = '';
+    reintentarMfa.hidden = true;
+    continuarMfa.hidden = true;
+    opcionesMfa.replaceChildren();
+
+    escenario.opciones.forEach((opcion) => {
+      const boton = crear('button', 'cl-opcion', opcion.texto);
+      boton.type = 'button';
+      boton.addEventListener('click', () => {
+        opcionesMfa.querySelectorAll('button').forEach((otro) => { otro.disabled = true; });
+        boton.classList.add(opcion.correcta ? 'cl-opcion--correcta' : 'cl-opcion--incorrecta');
+        respuestaMfa.textContent = opcion.explicacion;
+
+        if (opcion.correcta) {
+          if (erroresEnEscenario === 0) aciertosAlPrimerIntento += 1;
+          continuarMfa.hidden = false;
+          continuarMfa.textContent = escenarioActual === escenariosMfa.length - 1
+            ? 'Terminar práctica'
+            : 'Continuar';
+          continuarMfa.focus();
+        } else {
+          erroresEnEscenario += 1;
+          erroresTotales += 1;
+          reintentarMfa.hidden = false;
+          reintentarMfa.focus();
+        }
+      });
+      opcionesMfa.appendChild(boton);
+    });
+  }
+
+  reintentarMfa.addEventListener('click', () => {
     opcionesMfa.querySelectorAll('button').forEach((boton) => {
       boton.disabled = false;
       boton.classList.remove('cl-opcion--correcta', 'cl-opcion--incorrecta');
     });
-    respuestaMfa.textContent = '';
+    respuestaMfa.textContent = 'Vuelve a elegir después de revisar la explicación.';
     reintentarMfa.hidden = true;
-    const primeraOpcion = opcionesMfa.querySelector('button');
-    if (primeraOpcion) primeraOpcion.focus();
-  }
-
-  opcionesEscenario.forEach((opcion) => {
-    const boton = crear('button', 'cl-opcion', opcion.texto);
-    boton.type = 'button';
-    boton.addEventListener('click', () => {
-      opcionesMfa.querySelectorAll('button').forEach((otro) => { otro.disabled = true; });
-      boton.classList.add(opcion.correcta ? 'cl-opcion--correcta' : 'cl-opcion--incorrecta');
-      respuestaMfa.textContent = opcion.explicacion;
-      cyberLab.registrarActividad('m2-escenario-mfa', { puntaje: opcion.correcta ? 1 : 0, total: 1 });
-      cyberLab.mostrarResultado({
-        titulo: opcion.correcta ? '¡Decisión segura!' : 'Piénsalo de nuevo',
-        mensaje: opcion.explicacion,
-        tipo: opcion.correcta ? 'exito' : 'info'
-      });
-
-      if (opcion.correcta) {
-        progreso.mfa = true;
-        reintentarMfa.hidden = true;
-        actualizarProgreso();
-      } else {
-        reintentarMfa.hidden = false;
-      }
-    });
-    opcionesMfa.appendChild(boton);
+    opcionesMfa.querySelector('button').focus();
   });
 
-  reintentarMfa.addEventListener('click', reiniciarMfa);
-  tarjetaMfa.append(preguntaMfa, opcionesMfa, respuestaMfa, reintentarMfa);
+  continuarMfa.addEventListener('click', () => {
+    escenarioActual += 1;
+    if (escenarioActual < escenariosMfa.length) {
+      erroresEnEscenario = 0;
+      mostrarEscenarioMfa();
+      opcionesMfa.querySelector('button').focus();
+      return;
+    }
+
+    barraMfa.value = escenariosMfa.length;
+    estadoMfa.textContent = `Práctica completada: ${escenariosMfa.length} de ${escenariosMfa.length} situaciones correctas.`;
+    situacionMfa.textContent = '';
+    preguntaMfa.textContent = '¡Ya puedes aplicar lo aprendido!';
+    opcionesMfa.replaceChildren();
+    respuestaMfa.textContent = `Resolviste todas las situaciones; ${aciertosAlPrimerIntento} de ${escenariosMfa.length} correctas al primer intento. ${erroresTotales ? 'Revisar las explicaciones también es parte de aprender.' : '¡Excelente trabajo!'}`;
+    accionesMfa.remove();
+    progreso.mfa = true;
+    cyberLab.registrarActividad('m2-escenario-mfa', {
+      puntaje: escenariosMfa.length,
+      total: escenariosMfa.length,
+      aciertosAlPrimerIntento,
+      errores: erroresTotales
+    });
+    cyberLab.mostrarResultado({
+      titulo: '¡Práctica de MFA completada!',
+      mensaje: respuestaMfa.textContent,
+      tipo: 'exito'
+    });
+    actualizarProgreso();
+  });
+
+  progresoMfa.append(estadoMfa, barraMfa);
+  tarjetaMfa.append(progresoMfa, situacionMfa, preguntaMfa, opcionesMfa, respuestaMfa, accionesMfa);
   zona.appendChild(tarjetaMfa);
+  mostrarEscenarioMfa();
 
   /* ---------- 3. Evaluación final ---------- */
   const tarjetaEvaluacion = crearTarjeta(
