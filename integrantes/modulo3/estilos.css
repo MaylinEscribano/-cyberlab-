@@ -1,7 +1,6 @@
 
 /* =============================================================
    MÓDULO 3 · ESTILOS PROPIOS
-   Integrante 3 — Privacidad y recursos
    ============================================================= */
 
 /* DESTACADOS */
@@ -15,10 +14,7 @@
   line-height: 1.7;
 }
 
-/* =============================================================
-   OBJETIVOS
-   ============================================================= */
-
+/* OBJETIVOS */
 .m3-objetivos-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -67,10 +63,7 @@
   color: #555;
 }
 
-/* =============================================================
-   INTRODUCCIÓN DE LA LECCIÓN
-   ============================================================= */
-
+/* INTRODUCCIÓN DE LA LECCIÓN */
 .m3-intro-leccion {
   display: flex;
   align-items: flex-start;
@@ -105,10 +98,7 @@
   line-height: 1.7;
 }
 
-/* =============================================================
-   TARJETAS DE LOS TEMAS
-   ============================================================= */
-
+/* TARJETAS DE LOS TEMAS */
 .m3-temas {
   display: flex;
   flex-direction: column;
@@ -166,10 +156,39 @@
   margin: 0;
 }
 
-/* =============================================================
-   CONCEPTOS DESTACADOS
-   ============================================================= */
+/* IMAGEN A LA IZQUIERDA Y TEXTO A LA DERECHA */
+.m3-tema-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 62%);
+  align-items: center;
+  gap: 0;
+  margin-bottom: 1.3rem;
+}
 
+.m3-imagen-tema {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  margin: 0;
+  padding: 0;
+  border-radius: 16px !important;
+  overflow: hidden;
+  clip-path: inset(0 round 16px);
+  object-fit: contain;
+  object-position: center;
+}
+
+.m3-tema-intro p {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 0 18px;
+  line-height: 1.75;
+  color: #444;
+  text-align: justify;
+}
+
+/* CONCEPTOS DESTACADOS */
 .m3-concepto {
   display: flex;
   gap: 0.9rem;
@@ -195,10 +214,7 @@
   line-height: 1.65;
 }
 
-/* =============================================================
-   EJEMPLOS Y RECOMENDACIONES
-   ============================================================= */
-
+/* EJEMPLOS Y RECOMENDACIONES */
 .m3-ejemplo-card {
   padding: 1.2rem;
   margin-top: 1.3rem;
@@ -249,10 +265,7 @@
   line-height: 1.6;
 }
 
-/* =============================================================
-   HUELLA DIGITAL
-   ============================================================= */
-
+/* HUELLA DIGITAL */
 .m3-huellas-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -294,10 +307,7 @@
   font-weight: 600;
 }
 
-/* =============================================================
-   CONFIGURACIÓN DE PRIVACIDAD
-   ============================================================= */
-
+/* CONFIGURACIÓN DE PRIVACIDAD */
 .m3-lista-titulo {
   font-weight: 700;
   margin-top: 1.2rem;
@@ -327,10 +337,7 @@
   flex-shrink: 0;
 }
 
-/* =============================================================
-   RIESGOS DIGITALES
-   ============================================================= */
-
+/* RIESGOS DIGITALES */
 .m3-riesgos-lista {
   display: flex;
   flex-direction: column;
@@ -364,10 +371,7 @@
   line-height: 1.55;
 }
 
-/* =============================================================
-   RECORDATORIO FINAL
-   ============================================================= */
-
+/* RECORDATORIO FINAL */
 .m3-recordatorio {
   display: flex;
   align-items: flex-start;
@@ -394,10 +398,7 @@
   line-height: 1.6;
 }
 
-/* =============================================================
-   INFOGRAFÍA
-   ============================================================= */
-
+/* INFOGRAFÍA */
 .m3-infografia-contenedor {
   margin-top: 1.3rem;
   padding: 1rem;
@@ -415,10 +416,7 @@
   border-radius: 10px;
 }
 
-/* =============================================================
-   RECURSOS Y RECOMENDACIONES GENERALES
-   ============================================================= */
-
+/* RECOMENDACIONES GENERALES */
 .m3-recomendaciones {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -442,10 +440,7 @@
   margin-bottom: 0.7rem;
 }
 
-/* =============================================================
-   RESPONSIVE
-   ============================================================= */
-
+/* RESPONSIVE */
 @media (max-width: 768px) {
   .m3-objetivos-grid {
     grid-template-columns: 1fr;
@@ -453,6 +448,27 @@
 
   .m3-medidas-grid {
     grid-template-columns: 1fr;
+  }
+
+  .m3-tema-card {
+    padding: 1.2rem;
+  }
+
+  .m3-tema-intro {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .m3-imagen-tema {
+    width: 100%;
+    max-width: 500px;
+    max-height: none;
+    margin: 0 auto;
+  }
+
+  .m3-tema-intro p {
+    padding: 0;
+    text-align: left;
   }
 }
 
@@ -495,10 +511,7 @@
   }
 }
 
-/* =============================================================
-   ACTIVIDAD INTERACTIVA - GENIALLY
-   ============================================================= */
-
+/* ACTIVIDAD INTERACTIVA - GENIALLY */
 .m3-genially-contenedor {
   width: 100%;
   margin-top: 1.3rem;
