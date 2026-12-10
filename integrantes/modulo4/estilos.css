@@ -1,20 +1,336 @@
 /* =============================================================
    MÓDULO 4 · estilos propios — Integrante 4 (Integración y evaluación)
-   -------------------------------------------------------------
-   ▸ Escribe aquí solo los estilos de tu módulo.
-   ▸ Usa el prefijo .m4- en tus clases (ej.: .m4-tarjeta).
-   ▸ Ya tienes Bootstrap 5.3 y los componentes de css/estilos.css:
-     .cl-seccion, .cl-consejo, .cl-mensaje-simulado, .cl-opcion,
-     .cl-pendiente… (lista completa en LEEME.md).
-   ▸ Colores: var(--cl-color) es el color de tu módulo y
-     var(--cl-color-suave) su versión clara.
-   ▸ Evita alturas con vh (100vh) y los modales de Bootstrap:
-     para mostrar mensajes usa CyberLab.mostrarResultado().
+   Prefijo .m4- · Colores: var(--cl-color) y var(--cl-color-suave)
    ============================================================= */
 
-/* Ejemplo:
-.m4-destacado {
+/* ---------- Objetivos ---------- */
+.m4-objetivos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.m4-objetivos li {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  padding: .7rem .9rem;
+  border-radius: 12px;
+  background: var(--cl-color-suave);
+  font-size: .95rem;
+}
+.m4-objetivos i { font-size: 1.2rem; color: var(--cl-color); }
+
+/* ---------- Lección ---------- */
+.m4-instruccion {
+  display: flex;
+  width: fit-content;
+  margin: 0 0 .75rem;
+  gap: .4rem;
+  align-items: center;
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  background: var(--cl-color-suave);
   color: var(--cl-color);
+  font-size: .85rem;
   font-weight: 600;
 }
-*/
+
+.m4-alerta {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  margin: 1rem 0 0;
+  padding: .6rem .9rem;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.m4-alerta--info { margin: 0 0 1rem; background: #fffbeb; color: #92400e; font-weight: 500; }
+
+/* Tarjetas que se voltean */
+.m4-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: .75rem;
+}
+.m4-tarjeta {
+  display: grid;
+  min-height: 128px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  text-align: center;
+  perspective: 800px;
+  cursor: pointer;
+}
+.m4-tarjeta-frente,
+.m4-tarjeta-reverso {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem .8rem;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  transition: transform .45s ease;
+}
+.m4-tarjeta-frente {
+  border: 2px solid var(--cl-color);
+  background: #fff;
+}
+.m4-tarjeta-frente i { font-size: 1.7rem; color: var(--cl-color); }
+.m4-tarjeta-frente::after {
+  content: "Toca para ver";
+  font-size: .7rem;
+  color: var(--cl-texto-suave);
+}
+.m4-tarjeta-reverso {
+  background: var(--cl-color);
+  color: #fff;
+  font-size: .92rem;
+  font-weight: 500;
+  transform: rotateY(180deg);
+}
+.m4-tarjeta--volteada .m4-tarjeta-frente { transform: rotateY(-180deg); }
+.m4-tarjeta--volteada .m4-tarjeta-reverso { transform: rotateY(0); }
+.m4-tarjeta:hover .m4-tarjeta-frente { background: var(--cl-color-suave); }
+.m4-tarjeta:focus-visible { outline: 3px solid var(--cl-color); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m4-tarjeta-frente, .m4-tarjeta-reverso { transition: none; }
+}
+
+/* Juego ¿normal o sospechoso? */
+.m4-juego {
+  max-width: 460px;
+  padding: 1rem;
+  border-radius: 16px;
+  background: #0f1b2b;
+  color: #fff;
+}
+.m4-contador {
+  display: inline-block;
+  margin-bottom: .5rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  opacity: .75;
+}
+.m4-notif {
+  padding: .85rem 1rem;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--cl-texto);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  animation: m4-entrar .3s ease;
+}
+.m4-notif-cab {
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+  margin-bottom: .25rem;
+  font-size: .82rem;
+}
+.m4-notif-cab i { color: var(--cl-color); }
+.m4-notif-hora { margin-left: auto; color: var(--cl-texto-suave); }
+.m4-juego .m4-retro { color: #fff; }
+.m4-juego .m4-retro--bien i { color: #4ade80; }
+.m4-juego .m4-retro--mal i { color: #f87171; }
+
+@keyframes m4-entrar {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .m4-notif { animation: none; } }
+
+/* Botones de decisión (Normal / Sospechoso, Mito / Realidad) */
+.m4-dos-botones { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .75rem; }
+.m4-btn-decision {
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+  justify-content: center;
+  padding: .65rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: transform .1s ease, opacity .15s ease;
+}
+.m4-btn-decision:active:not(:disabled) { transform: scale(.97); }
+.m4-btn-decision--normal { background: #dcfce7; color: #166534; }
+.m4-btn-decision--sosp { background: #fee2e2; color: #991b1b; }
+.m4-btn-decision:disabled { opacity: .45; }
+.m4-elegido--bien, .m4-elegido--mal { opacity: 1 !important; }
+.m4-elegido--bien { border-color: var(--cl-exito); }
+.m4-elegido--mal { border-color: var(--cl-error); }
+
+.m4-mini-fin { text-align: center; padding: .5rem 0; }
+.m4-mini-fin-num { display: block; font-size: 2.4rem; font-weight: 800; line-height: 1.1; }
+
+/* Mito o realidad */
+.m4-mitos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .75rem; }
+.m4-mito {
+  padding: .9rem;
+  border: 2px solid var(--cl-borde);
+  border-radius: 14px;
+  background: #fff;
+}
+.m4-mito-texto { margin: 0; font-weight: 600; }
+
+/* Retroalimentación corta */
+.m4-retro { display: flex; gap: .4rem; align-items: flex-start; margin: .6rem 0 0; font-size: .9rem; }
+.m4-retro i { margin-top: .15rem; }
+.m4-retro--bien i { color: var(--cl-exito); }
+.m4-retro--mal i { color: var(--cl-error); }
+
+/* ---------- Plan de respuesta (recurso visual) ---------- */
+.m4-pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: .75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.m4-paso {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1rem;
+  border: 2px solid var(--cl-color-suave);
+  border-radius: 14px;
+  background: #fff;
+  font-size: .88rem;
+}
+.m4-paso strong { font-size: 1.05rem; }
+.m4-paso > span:last-child { color: var(--cl-texto-suave); }
+.m4-paso-icono {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: var(--cl-color);
+  color: #fff;
+  font-size: 1.2rem;
+}
+.m4-paso-num {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--cl-color);
+}
+
+/* ---------- Misión: candados ---------- */
+.m4-candados { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.m4-candado {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 2px solid var(--cl-borde);
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  transition: background .2s ease, color .2s ease;
+}
+.m4-candado--actual { border-color: var(--cl-color); color: var(--cl-color); }
+.m4-candado--abierto { border-color: var(--cl-color); background: var(--cl-color); color: #fff; }
+
+.m4-sala {
+  padding: 1.25rem;
+  border: 1px solid var(--cl-borde);
+  border-radius: 14px;
+  background: #fbfdfc;
+}
+.m4-sala-modulo {
+  display: inline-block;
+  margin-bottom: .35rem;
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  background: var(--cl-color-suave);
+  color: var(--cl-color);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.m4-sala-titulo { font-size: 1.15rem; font-weight: 700; }
+
+.m4-registro { font-size: .9rem; }
+.m4-registro th { background: var(--cl-color-suave); }
+
+.m4-opcion-multiple { display: flex; gap: .6rem; align-items: center; }
+.m4-marca { font-size: 1.1rem; color: var(--cl-color); }
+.m4-opcion--elegida { border-color: var(--cl-color); background: var(--cl-color-suave); }
+
+.m4-acierto {
+  display: flex;
+  gap: .6rem;
+  align-items: flex-start;
+  margin-top: 1rem;
+  padding: .8rem 1rem;
+  border-radius: 12px;
+  background: #ecfdf3;
+  color: #14532d;
+  font-weight: 500;
+}
+.m4-acierto i { margin-top: .15rem; font-size: 1.1rem; }
+
+.m4-fin {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 2px solid var(--cl-color);
+  border-radius: 14px;
+  background: var(--cl-color-suave);
+  text-align: center;
+}
+.m4-fin .d-flex { justify-content: center; }
+
+/* ---------- Evaluación final ---------- */
+.m4-quiz {
+  max-width: 620px;
+  padding: 1.25rem;
+  border: 2px solid var(--cl-borde);
+  border-radius: 16px;
+  background: #fff;
+}
+.m4-quiz-portada { text-align: center; padding: .5rem 0; }
+.m4-quiz-portada-icono { display: block; margin-bottom: .4rem; font-size: 2.4rem; color: var(--cl-color); }
+.m4-quiz-barra { height: .5rem; margin-bottom: .9rem; overflow: hidden; border-radius: 999px; background: #e9eef4; }
+.m4-quiz-barra span { display: block; height: 100%; border-radius: 999px; background: var(--cl-color); transition: width .3s ease; }
+.m4-quiz-cab { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.m4-quiz-cab .m4-contador { margin: 0; }
+.m4-quiz-pregunta { margin: .4rem 0 0; font-size: 1.08rem; font-weight: 700; }
+
+.m4-resultado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.25rem;
+  border-radius: 14px;
+}
+.m4-resultado--aprobado { background: #ecfdf3; border: 2px solid var(--cl-exito); }
+.m4-resultado--reprobado { background: #fef2f2; border: 2px solid var(--cl-error); }
+.m4-nota { display: flex; flex-direction: column; align-items: center; min-width: 5.5rem; }
+.m4-nota-num { font-size: 2.8rem; font-weight: 800; line-height: 1; }
+.m4-nota-txt { font-size: .75rem; color: var(--cl-texto-suave); }
+.m4-resultado-texto { flex: 1 1 14rem; }
+.m4-por-modulo { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; font-size: .8rem; }
+.m4-por-modulo li { padding: .2rem .6rem; border-radius: 999px; background: rgba(255, 255, 255, .85); }
+.m4-por-modulo--ok { font-weight: 700; color: #166534; }
+.m4-por-modulo--mal { font-weight: 700; color: #991b1b; }
+
+/* ---------- Fuentes ---------- */
+.m4-fuentes { padding-left: 0; }
+.m4-fuentes li { margin-bottom: .4rem; padding-left: 1.5em; text-indent: -1.5em; list-style: none; overflow-wrap: anywhere; }
