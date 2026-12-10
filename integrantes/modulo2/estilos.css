@@ -50,12 +50,12 @@
   font-weight: 700;
 }
 
+/* Introducción: sin línea lateral ni degradado */
 .m2-introduccion {
   padding: 1.15rem 1.25rem;
   border: 1px solid var(--cl-borde);
-  border-inline-start: 4px solid var(--cl-color);
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--cl-color-suave), #fff 75%);
+  background: var(--cl-color-suave);
 }
 
 .m2-introduccion h3 {
@@ -69,6 +69,29 @@
 
 .m2-introduccion p:last-child {
   margin-bottom: 0;
+}
+
+/* Imágenes de los temas */
+.m2-figura {
+  margin: 0;
+}
+
+.m2-figura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--cl-borde);
+  border-radius: 12px;
+  background: var(--cl-color-suave);
+}
+
+.m2-figura figcaption {
+  margin-top: .5rem;
+  color: var(--cl-texto-suave);
+  font-size: .85rem;
+  text-align: center;
 }
 
 .m2-rutina {
