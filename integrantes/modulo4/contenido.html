@@ -12,21 +12,16 @@
         integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
   <!-- Estilos base de CYBERLAB (no editar) -->
   <link rel="stylesheet" href="../../css/estilos.css">
-  <!-- Tus estilos -->
+  <!-- Estilos del módulo 4 -->
   <link rel="stylesheet" href="estilos.css">
 </head>
 <!--
   =============================================================
   MÓDULO 4 · Aprende a reaccionar ante un ciberataque
   Responsable: Integrante 4 (Integración y evaluación)
-
-  Este archivo es TUYO. Reemplaza cada bloque "PENDIENTE"
-  (los recuadros con borde punteado) por tu contenido.
-  ▸ El título del módulo, el menú y el pie ya los pone la plataforma:
-    aquí va solo el contenido.
-  ▸ Para probar: abre este archivo directamente ("modo prueba") o
-    abre index.html y entra al Módulo 4.
-  ▸ Guía completa: LEEME.md en la raíz del proyecto.
+  ▸ Lección interactiva (poco texto, mucha acción), misión tipo
+    escape room y evaluación final de los cuatro módulos.
+  ▸ Toda la lógica está en actividad.js.
   =============================================================
 -->
 <body class="cl-contenido cl-m4">
@@ -37,7 +32,8 @@
       <ol>
         <li><a href="#objetivos">Objetivos</a></li>
         <li><a href="#leccion">Lección</a></li>
-        <li><a href="#actividad">Actividad</a></li>
+        <li><a href="#pasos">Plan de 5 pasos</a></li>
+        <li><a href="#actividad">Misión</a></li>
         <li><a href="#evaluacion">Evaluación final</a></li>
         <li><a href="#fuentes">Fuentes</a></li>
       </ol>
@@ -45,67 +41,161 @@
 
     <!-- ===== OBJETIVOS ===== -->
     <section id="objetivos" class="cl-seccion" aria-labelledby="titulo-objetivos">
-      <h2 class="cl-seccion-titulo" id="titulo-objetivos"><i class="bi bi-bullseye" aria-hidden="true"></i>Objetivos de aprendizaje</h2>
-      <p>Al terminar este módulo podrás:</p>
-      <div class="cl-pendiente">3 o 4 objetivos con verbos que se puedan comprobar: identificar, explicar, aplicar, decidir…</div>
+      <h2 class="cl-seccion-titulo" id="titulo-objetivos"><i class="bi bi-bullseye" aria-hidden="true"></i>Al terminar podrás…</h2>
+      <ul class="m4-objetivos">
+        <li><i class="bi bi-eye" aria-hidden="true"></i><span><strong>Reconocer</strong> cuándo hackearon una cuenta</span></li>
+        <li><i class="bi bi-key" aria-hidden="true"></i><span><strong>Aplicar</strong> los pasos para recuperarla</span></li>
+        <li><i class="bi bi-megaphone" aria-hidden="true"></i><span><strong>Explicar</strong> cómo y a quién reportar</span></li>
+        <li><i class="bi bi-shield-check" aria-hidden="true"></i><span><strong>Decidir</strong> cómo evitar que se repita</span></li>
+      </ul>
     </section>
 
     <!-- ===== LECCIÓN ===== -->
     <section id="leccion" class="cl-seccion" aria-labelledby="titulo-leccion">
       <h2 class="cl-seccion-titulo" id="titulo-leccion"><i class="bi bi-book" aria-hidden="true"></i>Lección</h2>
+      <p>Cuatro temas cortos, cada uno con un mini reto. Lee la idea principal y luego ponla en práctica.</p>
 
+      <!-- Tema 1: tarjetas que se voltean -->
       <article class="cl-tema" id="tema-1">
-        <h3>1. Qué hacer ante una cuenta comprometida</h3>
-        <div class="cl-pendiente">Explicación breve (2–4 párrafos cortos), un ejemplo de la vida diaria y una recomendación de seguridad.</div>
+        <h3>1. ¿Te hackearon? 3 movimientos rápidos</h3>
+        <p>Una cuenta está <strong>comprometida</strong> cuando alguien entra sin tu permiso. Casi siempre pasa porque escribiste tu clave en una página falsa o porque usabas la misma clave en varios sitios.</p>
+        <p>Lo importante es actuar <strong>rápido y con calma</strong>, desde un dispositivo de confianza. Si ya no puedes entrar, usa la opción oficial “¿Olvidaste tu contraseña?” de la app.</p>
+        <p class="m4-instruccion"><i class="bi bi-hand-index" aria-hidden="true"></i>Toca cada tarjeta</p>
+        <div class="m4-tarjetas">
+          <button type="button" class="m4-tarjeta" aria-pressed="false">
+            <span class="m4-tarjeta-frente"><i class="bi bi-key-fill" aria-hidden="true"></i><strong>Contraseña nueva</strong></span>
+            <span class="m4-tarjeta-reverso">Larga y que no uses en ninguna otra cuenta.</span>
+          </button>
+          <button type="button" class="m4-tarjeta" aria-pressed="false">
+            <span class="m4-tarjeta-frente"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><strong>Cierra sesiones</strong></span>
+            <span class="m4-tarjeta-reverso">“Cerrar sesión en todos los dispositivos” saca al intruso.</span>
+          </button>
+          <button type="button" class="m4-tarjeta" aria-pressed="false">
+            <span class="m4-tarjeta-frente"><i class="bi bi-phone-fill" aria-hidden="true"></i><strong>Activa MFA</strong></span>
+            <span class="m4-tarjeta-reverso">Aunque sepan tu clave, sin tu código no entran.</span>
+          </button>
+        </div>
+        <p class="m4-alerta"><i class="bi bi-x-octagon-fill" aria-hidden="true"></i>No borres la cuenta ni le escribas al atacante.</p>
       </article>
 
+      <!-- Tema 2: juego ¿normal o sospechoso? -->
       <article class="cl-tema" id="tema-2">
-        <h3>2. Reconocimiento de actividades sospechosas</h3>
-        <div class="cl-pendiente">Explicación breve (2–4 párrafos cortos), un ejemplo de la vida diaria y una recomendación de seguridad.</div>
+        <h3>2. ¿Normal o sospechoso?</h3>
+        <p>Los ataques casi siempre dejan pistas antes de que sea tarde: <strong>códigos que no pediste</strong>, inicios de sesión desde lugares o dispositivos que no conoces, cambios que tú no hiciste o mensajes enviados “por ti”.</p>
+        <p>Si ves una de estas señales, no la ignores: cambia tu clave cuanto antes.</p>
+        <p class="m4-instruccion"><i class="bi bi-hand-index" aria-hidden="true"></i>Te llegan estas notificaciones. Tú decides</p>
+        <!-- actividad.js dibuja el juego aquí -->
+        <div id="m4-juego-senales" class="m4-juego"></div>
       </article>
 
+      <!-- Tema 3: a quién avisar -->
       <article class="cl-tema" id="tema-3">
-        <h3>3. Reporte de incidentes</h3>
-        <div class="cl-pendiente">Explicación breve (2–4 párrafos cortos), un ejemplo de la vida diaria y una recomendación de seguridad.</div>
+        <h3>3. Reporta: ¿a quién avisas?</h3>
+        <p>Reportar no es “acusar”: sirve para que la plataforma bloquee al atacante, para que tus amigos no caigan en el mismo engaño y para que alguien pueda ayudarte si hubo dinero o amenazas de por medio.</p>
+        <p class="m4-alerta m4-alerta--info"><i class="bi bi-camera-fill" aria-hidden="true"></i><span><strong>Primero:</strong> captura de pantalla de todo (mensajes, fecha y hora). Es tu evidencia.</span></p>
+        <p class="m4-instruccion"><i class="bi bi-hand-index" aria-hidden="true"></i>Toca cada tarjeta</p>
+        <div class="m4-tarjetas m4-tarjetas--4">
+          <button type="button" class="m4-tarjeta" aria-pressed="false">
+            <span class="m4-tarjeta-frente"><i class="bi bi-flag-fill" aria-hidden="true"></i><strong>La plataforma</strong></span>
+            <span class="m4-tarjeta-reverso">Botón “Reportar” o “Cuenta hackeada”.</span>
+          </button>
+          <button type="button" class="m4-tarjeta" aria-pressed="false">
+            <span class="m4-tarjeta-frente"><i class="bi bi-people-fill" aria-hidden="true"></i><strong>Tus contactos</strong></span>
+            <span class="m4-tarjeta-reverso">Para que no caigan en mensajes falsos “tuyos”.</span>
+          </button>
+          <button type="button" class="m4-tarjeta" aria-pressed="false">
+            <span class="m4-tarjeta-frente"><i class="bi bi-person-heart" aria-hidden="true"></i><strong>Un adulto de confianza</strong></span>
+            <span class="m4-tarjeta-reverso">Familia o docente, sobre todo si hay dinero o amenazas.</span>
+          </button>
+          <button type="button" class="m4-tarjeta" aria-pressed="false">
+            <span class="m4-tarjeta-frente"><i class="bi bi-bank2" aria-hidden="true"></i><strong>Las autoridades</strong></span>
+            <span class="m4-tarjeta-reverso">Si hay robo de dinero, extorsión o suplantación grave.</span>
+          </button>
+        </div>
+        <p class="m4-alerta"><i class="bi bi-x-octagon-fill" aria-hidden="true"></i>Si te amenazan: no pagues, no negocies, pide ayuda.</p>
       </article>
 
+      <!-- Tema 4: mito o realidad -->
       <article class="cl-tema" id="tema-4">
-        <h3>4. Medidas básicas de recuperación y prevención</h3>
-        <div class="cl-pendiente">Explicación breve (2–4 párrafos cortos), un ejemplo de la vida diaria y una recomendación de seguridad.</div>
+        <h3>4. Prevención: ¿mito o realidad?</h3>
+        <p>Recuperar la cuenta es solo la mitad. Después revisa que tu <strong>correo y teléfono de recuperación</strong> sean los tuyos, quita apps conectadas que no conozcas y cambia la clave en cualquier otra cuenta donde usaras la misma.</p>
+        <p>Para que no se repita: claves largas y distintas, MFA activada y celular y apps siempre actualizados.</p>
+        <p class="m4-instruccion"><i class="bi bi-hand-index" aria-hidden="true"></i>¿Mito o realidad? Pon a prueba lo que sabes</p>
+        <!-- actividad.js dibuja el juego aquí -->
+        <div id="m4-juego-mitos" class="m4-mitos"></div>
       </article>
+    </section>
 
-      <div class="cl-pendiente mt-4">
-        Recurso visual (diagrama de pasos de respuesta). Guárdalo en <code>recursos/imagenes/</code> con el prefijo <code>m4-</code> y enlázalo así:
-        <code>&lt;img src="../../recursos/imagenes/m4-pasos-respuesta.png" alt="Describe la imagen" class="img-fluid rounded"&gt;</code>
-      </div>
-
-      <div class="cl-consejo mt-4">
-        <i class="bi bi-lightbulb" aria-hidden="true"></i>
-        <p class="mb-0"><strong>Consejo de seguridad:</strong> Si sospechas que alguien entró a tu cuenta, actúa rápido: cambia la contraseña, cierra todas las sesiones y avisa a tus contactos.</p>
-      </div>
+    <!-- ===== RECURSO VISUAL: PLAN DE RESPUESTA ===== -->
+    <section id="pasos" class="cl-seccion" aria-labelledby="titulo-pasos">
+      <h2 class="cl-seccion-titulo" id="titulo-pasos"><i class="bi bi-diagram-3" aria-hidden="true"></i>Plan de respuesta en 5 pasos</h2>
+      <p>Cuando algo no se vea bien en tus cuentas, sigue este orden. Primero recuperas el control y después reportas y previenes. Guárdalo en tu memoria (o hazle captura 😉).</p>
+      <ol class="m4-pasos">
+        <li class="m4-paso">
+          <span class="m4-paso-icono"><i class="bi bi-eye" aria-hidden="true"></i></span>
+          <span class="m4-paso-num">Paso 1</span>
+          <strong>Detecta</strong>
+          <span>Avisos o códigos raros</span>
+        </li>
+        <li class="m4-paso">
+          <span class="m4-paso-icono"><i class="bi bi-key" aria-hidden="true"></i></span>
+          <span class="m4-paso-num">Paso 2</span>
+          <strong>Recupera</strong>
+          <span>Clave nueva y cerrar sesiones</span>
+        </li>
+        <li class="m4-paso">
+          <span class="m4-paso-icono"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+          <span class="m4-paso-num">Paso 3</span>
+          <strong>Protege</strong>
+          <span>MFA y datos de recuperación</span>
+        </li>
+        <li class="m4-paso">
+          <span class="m4-paso-icono"><i class="bi bi-megaphone" aria-hidden="true"></i></span>
+          <span class="m4-paso-num">Paso 4</span>
+          <strong>Reporta</strong>
+          <span>Capturas, plataforma y adulto</span>
+        </li>
+        <li class="m4-paso">
+          <span class="m4-paso-icono"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></span>
+          <span class="m4-paso-num">Paso 5</span>
+          <strong>Previene</strong>
+          <span>Claves únicas y todo actualizado</span>
+        </li>
+      </ol>
     </section>
 
     <!-- ===== ACTIVIDAD ===== -->
     <section id="actividad" class="cl-seccion" aria-labelledby="titulo-actividad">
-      <h2 class="cl-seccion-titulo" id="titulo-actividad"><i class="bi bi-controller" aria-hidden="true"></i>Actividad: Caso: una cuenta comprometida</h2>
-      <div class="cl-pendiente">
-        Esta pregunta es un EJEMPLO que muestra cómo se conecta una actividad con la plataforma
-        (puntos, insignia y módulo completado). Reemplázala por tu actividad real en <code>actividad.js</code>.
-      </div>
-      <!-- actividad.js dibuja la actividad dentro de este contenedor -->
+      <h2 class="cl-seccion-titulo" id="titulo-actividad"><i class="bi bi-controller" aria-hidden="true"></i>Misión: recupera la cuenta de Leo</h2>
+      <p>Leo, de 11.º grado, perdió el control de su cuenta en SocialApp (una red social ficticia). Tendrás que usar lo que aprendiste en los cuatro módulos para ayudarlo.</p>
+      <p><strong>Abre los 5 candados.</strong> Cada uno que abras al primer intento te da más puntos.</p>
+      <!-- actividad.js dibuja la misión dentro de este contenedor -->
       <div id="m4-actividad" class="mt-3"></div>
     </section>
 
     <!-- ===== EVALUACIÓN FINAL ===== -->
     <section id="evaluacion" class="cl-seccion" aria-labelledby="titulo-evaluacion">
       <h2 class="cl-seccion-titulo" id="titulo-evaluacion"><i class="bi bi-clipboard-check" aria-hidden="true"></i>Evaluación final</h2>
-      <div class="cl-pendiente">Cuestionario con preguntas de los cuatro módulos, calificación y retroalimentación. Regístralo con <code>CyberLab.registrarActividad('evaluacion-final', { puntaje, total })</code>.</div>
+      <p>Llegó la hora de demostrar lo que sabes. Son 12 preguntas de los 4 módulos, una a la vez, y después de cada una verás la explicación.</p>
+      <p>Tu nota va de 1.0 a 5.0 <span class="text-nowrap">(apruebas con 3.0)</span>. Puedes intentarlo de nuevo para mejorarla.</p>
+      <!-- actividad.js dibuja el cuestionario dentro de este contenedor -->
+      <div id="m4-evaluacion" class="mt-3"></div>
     </section>
 
     <!-- ===== FUENTES ===== -->
     <section id="fuentes" class="cl-seccion" aria-labelledby="titulo-fuentes">
       <h2 class="cl-seccion-titulo" id="titulo-fuentes"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>Fuentes y recursos</h2>
-      <div class="cl-pendiente">Fuentes consultadas en formato APA 7 y enlaces recomendados para el estudiante.</div>
+      <ul class="m4-fuentes">
+        <li>Cybersecurity and Infrastructure Security Agency. (s. f.). <em>Secure our world</em>. https://www.cisa.gov/secure-our-world</li>
+        <li>Federal Trade Commission. (s. f.). <em>How to recover your hacked email or social media account</em>. https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account</li>
+        <li>Instituto Nacional de Ciberseguridad. (s. f.). <em>Tu Ayuda en Ciberseguridad (017)</em>. INCIBE. https://www.incibe.es/linea-de-ayuda-en-ciberseguridad</li>
+        <li>National Institute of Standards and Technology. (2024). <em>The NIST Cybersecurity Framework (CSF) 2.0</em> (NIST CSWP 29). https://doi.org/10.6028/NIST.CSWP.29</li>
+      </ul>
+      <p class="mb-1"><strong>Para seguir aprendiendo:</strong></p>
+      <ul class="mb-0">
+        <li><a href="https://www.incibe.es/menores" target="_blank" rel="noopener noreferrer">INCIBE · Menores e Internet</a></li>
+        <li><a href="https://www.cisa.gov/secure-our-world" target="_blank" rel="noopener noreferrer">CISA · Secure Our World (en inglés)</a></li>
+      </ul>
     </section>
   </main>
 
