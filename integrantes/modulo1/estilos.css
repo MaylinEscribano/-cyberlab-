@@ -1,20 +1,175 @@
 /* =============================================================
    MÓDULO 1 · estilos propios — Integrante 1 (Pedagogía y contenido)
-   -------------------------------------------------------------
-   ▸ Escribe aquí solo los estilos de tu módulo.
-   ▸ Usa el prefijo .m1- en tus clases (ej.: .m1-tarjeta).
-   ▸ Ya tienes Bootstrap 5.3 y los componentes de css/estilos.css:
-     .cl-seccion, .cl-consejo, .cl-mensaje-simulado, .cl-opcion,
-     .cl-pendiente… (lista completa en LEEME.md).
-   ▸ Colores: var(--cl-color) es el color de tu módulo y
-     var(--cl-color-suave) su versión clara.
-   ▸ Evita alturas con vh (100vh) y los modales de Bootstrap:
-     para mostrar mensajes usa CyberLab.mostrarResultado().
    ============================================================= */
 
-/* Ejemplo:
-.m1-destacado {
-  color: var(--cl-color);
-  font-weight: 600;
+/* ---------- Menú de modos ---------- */
+.m1-menu-intro { font-weight: 600; margin-bottom: 1rem; }
+.m1-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.m1-modo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .4rem;
+  text-align: left;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--bs-border-color);
+  border-radius: .75rem;
+  padding: 1.5rem;
+  transition: border-color .15s, box-shadow .15s;
 }
-*/
+.m1-modo:hover { border-color: var(--cl-color); box-shadow: var(--bs-box-shadow-sm); }
+.m1-modo:focus-visible { outline: 3px solid var(--cl-color); outline-offset: 2px; }
+.m1-modo-icono { font-size: 1.75rem; color: var(--cl-color); }
+.m1-modo-titulo { font-size: 1.15rem; font-weight: 700; }
+.m1-modo-desc { color: var(--bs-secondary-color); }
+.m1-modo-accion { margin-top: .5rem; font-weight: 600; color: var(--cl-color); }
+
+/* ---------- Cabecera de progreso ---------- */
+.m1-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  font-size: .9rem;
+}
+.m1-contador { font-weight: 600; white-space: nowrap; }
+.m1-progreso { flex: 1; height: 6px; }
+.m1-progreso .progress-bar { background: var(--cl-color); transition: width .3s ease; }
+.m1-puntos {
+  color: var(--cl-color);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Preguntas ---------- */
+.m1-pregunta { max-width: 40rem; margin-inline: auto; }
+.m1-pregunta-titulo { font-weight: 600; margin: 1.25rem 0 .75rem; }
+
+.m1-afirmacion {
+  background: var(--bs-tertiary-bg);
+  border-radius: .75rem;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.m1-etiqueta { font-size: .8rem; color: var(--bs-secondary-color); }
+.m1-afirmacion-texto { font-size: 1.2rem; font-weight: 500; margin: .25rem 0 0; line-height: 1.45; }
+
+.m1-contexto {
+  font-size: .9rem;
+  background: var(--bs-tertiary-bg);
+  border-radius: .5rem;
+  padding: .6rem .9rem;
+}
+
+.m1-mensaje { margin-bottom: 0; }
+.m1-remitente small { font-size: .8rem; }
+.m1-mensaje-texto { margin: .75rem 0 0; line-height: 1.55; }
+.m1-enlace {
+  display: inline-block;
+  margin-top: .5rem;
+  font-family: var(--bs-font-monospace);
+  font-size: .9rem;
+  color: #0b57d0;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+/* ---------- Opciones ---------- */
+.m1-decision { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.m1-opciones { display: grid; gap: .5rem; }
+.m1-opcion {
+  text-align: left;
+  color: inherit;
+  background: #fff;
+  border: 1px solid var(--bs-border-color);
+  border-radius: .5rem;
+  padding: .85rem 1rem;
+  line-height: 1.45;
+  transition: border-color .15s, background-color .15s;
+}
+.m1-opcion strong { margin-right: .25rem; }
+.m1-opcion--centro { text-align: center; font-weight: 600; }
+.m1-opcion:not(:disabled):hover { border-color: var(--cl-color); background: var(--cl-color-suave); }
+.m1-opcion:focus-visible { outline: 3px solid var(--cl-color); outline-offset: 2px; }
+.m1-opcion:disabled { opacity: 1; cursor: default; }
+.m1-opcion--correcta { border-color: var(--bs-success); background: var(--bs-success-bg-subtle); }
+.m1-opcion--incorrecta { border-color: var(--bs-danger); background: var(--bs-danger-bg-subtle); }
+
+/* ---------- Retroalimentación ---------- */
+.m1-retro {
+  border: 1px solid;
+  border-radius: .75rem;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0 1rem;
+}
+.m1-retro--ok    { background: var(--bs-success-bg-subtle); border-color: var(--bs-success-border-subtle); }
+.m1-retro--error { background: var(--bs-danger-bg-subtle);  border-color: var(--bs-danger-border-subtle); }
+.m1-retro-titulo {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 700;
+  margin-bottom: .35rem;
+}
+.m1-retro--ok .m1-retro-titulo    { color: var(--bs-success-text-emphasis); }
+.m1-retro--error .m1-retro-titulo { color: var(--bs-danger-text-emphasis); }
+.m1-siguiente { padding: .8rem; font-weight: 600; }
+
+/* ---------- Pantalla final ---------- */
+.m1-final { text-align: center; padding: 2rem 1rem; }
+.m1-final-icono { font-size: 3.5rem; color: var(--cl-color); }
+.m1-final-modo { color: var(--bs-secondary-color); margin: .5rem 0 0; }
+.m1-final-puntaje { font-size: 2.5rem; font-weight: 800; color: var(--cl-color); margin: 0; }
+.m1-final-nivel { max-width: 32rem; margin: .5rem auto 1.5rem; }
+.m1-reglas { text-align: left; max-width: 30rem; margin: 0 auto 1.5rem; }
+.m1-final-acciones { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- Lección: imágenes ---------- */
+.m1-figura { margin: 0; }
+.m1-figura img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: .75rem;
+  border: 1px solid var(--bs-border-color);
+  background: var(--cl-color-suave);
+}
+.m1-figura figcaption {
+  margin-top: .5rem;
+  font-size: .85rem;
+  color: var(--bs-secondary-color);
+  text-align: center;
+}
+.m1-dominio { font-family: var(--bs-font-monospace); font-size: 1.05rem; word-break: break-all; }
+.m1-dominio mark { background: var(--bs-danger-bg-subtle); color: var(--bs-danger-text-emphasis); padding: 0 .15rem; }
+
+/* ---------- Infografías ---------- */
+.m1-infografia { margin-bottom: 3.5rem; }
+.m1-infografia:last-child { margin-bottom: 0; }
+.m1-infografia-img { margin: 0 0 1.25rem; text-align: center; }
+.m1-infografia-img img {
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  border-radius: .75rem;
+  border: 1px solid var(--bs-border-color);
+}
+.m1-ampliacion {
+  max-width: 1000px;
+  margin-inline: auto;
+  padding: 1.25rem 1.5rem;
+  border-radius: .75rem;
+  background: var(--bs-tertiary-bg);
+}
+.m1-ampliacion-titulo { font-weight: 700; margin-bottom: .5rem; }
+
+/* ---------- Responsive y movimiento ---------- */
+@media (max-width: 576px) {
+  .m1-modos, .m1-decision { grid-template-columns: 1fr; }
+  .m1-cabecera { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m1-progreso .progress-bar, .m1-opcion, .m1-modo { transition: none; }
+}

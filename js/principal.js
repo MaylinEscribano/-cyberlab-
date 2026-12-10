@@ -48,7 +48,7 @@
         resumen: 'Reconoce mensajes fraudulentos, suplantaciones de identidad y enlaces sospechosos antes de caer en la trampa.',
         temas: ['Qué es la ciberseguridad', 'Phishing y mensajes fraudulentos', 'Suplantación de identidad', 'Sitios web y enlaces sospechosos'],
         actividad: 'Detector de phishing: analiza mensajes ficticios y encuentra las señales de engaño.',
-        autor: 'Integrante 1 · Pedagogía y contenido',
+        autor: 'Juvenal González · Pedagogía y contenido',
         insignia: { id: 'modulo-1', nombre: 'Detective digital', icono: 'bi-search' }
       },
       {
@@ -59,7 +59,7 @@
         resumen: 'Crea contraseñas difíciles de adivinar, activa la verificación en dos pasos y mantén tus accesos bajo control.',
         temas: ['Creación de contraseñas seguras', 'Autenticación multifactor (MFA)', 'Protección de cuentas personales', 'Recuperación y seguridad de accesos'],
         actividad: 'Simulador de seguridad de cuentas: desafío de contraseñas y activación de MFA.',
-        autor: 'Integrante 2 · Desarrollo interactivo',
+        autor: 'José Abrego · Desarrollo interactivo',
         insignia: { id: 'modulo-2', nombre: 'Guardián de cuentas', icono: 'bi-key-fill' }
       },
       {
@@ -70,7 +70,7 @@
         resumen: 'Descubre qué dice de ti tu huella digital y decide con criterio qué compartir en redes sociales.',
         temas: ['Datos personales y privacidad', 'Huella digital', 'Configuración de privacidad', 'Riesgos de compartir información en redes sociales'],
         actividad: 'Situaciones ficticias: decide qué información es seguro compartir.',
-        autor: 'Integrante 3 · Privacidad y recursos',
+        autor: 'José Medina · Privacidad y recursos',
         insignia: { id: 'modulo-3', nombre: 'Identidad protegida', icono: 'bi-person-check-fill' }
       },
       {
