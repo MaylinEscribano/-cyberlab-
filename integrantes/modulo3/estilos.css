@@ -1,20 +1,71 @@
+
 /* =============================================================
-   MÓDULO 3 · estilos propios — Integrante 3 (Privacidad y recursos)
-   -------------------------------------------------------------
-   ▸ Escribe aquí solo los estilos de tu módulo.
-   ▸ Usa el prefijo .m3- en tus clases (ej.: .m3-tarjeta).
-   ▸ Ya tienes Bootstrap 5.3 y los componentes de css/estilos.css:
-     .cl-seccion, .cl-consejo, .cl-mensaje-simulado, .cl-opcion,
-     .cl-pendiente… (lista completa en LEEME.md).
-   ▸ Colores: var(--cl-color) es el color de tu módulo y
-     var(--cl-color-suave) su versión clara.
-   ▸ Evita alturas con vh (100vh) y los modales de Bootstrap:
-     para mostrar mensajes usa CyberLab.mostrarResultado().
+   MÓDULO 3 · ESTILOS PROPIOS
+   Integrante 3 — Privacidad y recursos
    ============================================================= */
 
-/* Ejemplo:
+/* Destacados del módulo */
 .m3-destacado {
   color: var(--cl-color);
   font-weight: 600;
 }
-*/
+
+/* Tarjetas de recomendaciones */
+.m3-recomendaciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.m3-recomendacion {
+  padding: 1.2rem;
+  border: 1px solid var(--cl-color-suave);
+  border-radius: 12px;
+  background-color: #fff;
+  text-align: center;
+  height: 100%;
+}
+
+.m3-recomendacion i {
+  display: block;
+  color: var(--cl-color);
+  font-size: 2rem;
+  margin-bottom: 0.7rem;
+}
+
+.m3-recomendacion h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Bloques de ejemplo */
+.m3-ejemplo {
+  padding: 1rem;
+  margin: 1rem 0;
+  border-left: 4px solid var(--cl-color);
+  border-radius: 8px;
+  background-color: var(--cl-color-suave);
+}
+
+/* Imágenes e infografía */
+.m3-infografia {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: 12px;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 576px) {
+  .m3-recomendaciones {
+    grid-template-columns: 1fr;
+  }
+
+  .m3-recomendacion {
+    padding: 1rem;
+  }
+}

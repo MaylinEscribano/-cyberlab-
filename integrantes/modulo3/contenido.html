@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,107 +6,349 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contenido · Módulo 3: Cuida tu identidad digital</title>
 
-  <!-- Bootstrap e íconos (las mismas versiones que la plataforma) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-        integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
-  <!-- Estilos base de CYBERLAB (no editar) -->
+  <!-- Bootstrap e íconos -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Estilos generales y propios del módulo -->
   <link rel="stylesheet" href="../../css/estilos.css">
-  <!-- Tus estilos -->
   <link rel="stylesheet" href="estilos.css">
 </head>
-<!--
-  =============================================================
-  MÓDULO 3 · Cuida tu identidad digital
-  Responsable: Integrante 3 (Privacidad y recursos)
 
-  Este archivo es TUYO. Reemplaza cada bloque "PENDIENTE"
-  (los recuadros con borde punteado) por tu contenido.
-  ▸ El título del módulo, el menú y el pie ya los pone la plataforma:
-    aquí va solo el contenido.
-  ▸ Para probar: abre este archivo directamente ("modo prueba") o
-    abre index.html y entra al Módulo 3.
-  ▸ Guía completa: LEEME.md en la raíz del proyecto.
-  =============================================================
--->
 <body class="cl-contenido cl-m3">
 
-  <main>
-    <!-- Índice del módulo -->
-    <nav class="cl-seccion cl-indice" aria-label="Secciones del módulo">
-      <ol>
-        <li><a href="#objetivos">Objetivos</a></li>
-        <li><a href="#leccion">Lección</a></li>
-        <li><a href="#actividad">Actividad</a></li>
-        <li><a href="#fuentes">Fuentes</a></li>
-      </ol>
-    </nav>
+<main>
 
-    <!-- ===== OBJETIVOS ===== -->
-    <section id="objetivos" class="cl-seccion" aria-labelledby="titulo-objetivos">
-      <h2 class="cl-seccion-titulo" id="titulo-objetivos"><i class="bi bi-bullseye" aria-hidden="true"></i>Objetivos de aprendizaje</h2>
-      <p>Al terminar este módulo podrás:</p>
-      <div class="cl-pendiente">3 o 4 objetivos con verbos que se puedan comprobar: identificar, explicar, aplicar, decidir…</div>
-    </section>
+  <!-- ÍNDICE -->
+  <nav class="cl-seccion cl-indice" aria-label="Secciones del módulo">
+    <ol>
+      <li><a href="#objetivos">Objetivos</a></li>
+      <li><a href="#leccion">Lección</a></li>
+      <li><a href="#actividad">Actividad</a></li>
+      <li><a href="#fuentes">Fuentes</a></li>
+    </ol>
+  </nav>
 
-    <!-- ===== LECCIÓN ===== -->
-    <section id="leccion" class="cl-seccion" aria-labelledby="titulo-leccion">
-      <h2 class="cl-seccion-titulo" id="titulo-leccion"><i class="bi bi-book" aria-hidden="true"></i>Lección</h2>
+  <!-- OBJETIVOS -->
+  <section id="objetivos" class="cl-seccion">
+    <h2 class="cl-seccion-titulo">
+      <i class="bi bi-bullseye"></i> Objetivos de aprendizaje
+    </h2>
 
-      <article class="cl-tema" id="tema-1">
-        <h3>1. Datos personales y privacidad</h3>
-        <div class="cl-pendiente">Explicación breve (2–4 párrafos cortos), un ejemplo de la vida diaria y una recomendación de seguridad.</div>
-      </article>
+    <p>Al finalizar este módulo podrás:</p>
 
-      <article class="cl-tema" id="tema-2">
-        <h3>2. Huella digital</h3>
-        <div class="cl-pendiente">Explicación breve (2–4 párrafos cortos), un ejemplo de la vida diaria y una recomendación de seguridad.</div>
-      </article>
+    <ul>
+      <li>Identificar los datos personales que deben mantenerse protegidos en Internet.</li>
+      <li>Explicar qué es la huella digital y cómo nuestras publicaciones pueden influir en ella.</li>
+      <li>Reconocer y aplicar configuraciones básicas de privacidad en redes sociales.</li>
+      <li>Evaluar los riesgos de compartir información personal y tomar decisiones responsables.</li>
+    </ul>
+  </section>
 
-      <article class="cl-tema" id="tema-3">
-        <h3>3. Configuración de privacidad</h3>
-        <div class="cl-pendiente">Explicación breve (2–4 párrafos cortos), un ejemplo de la vida diaria y una recomendación de seguridad.</div>
-      </article>
+  <!-- LECCIÓN -->
+  <section id="leccion" class="cl-seccion">
+    <h2 class="cl-seccion-titulo">
+      <i class="bi bi-book"></i> Lección: Cuida tu identidad digital
+    </h2>
 
-      <article class="cl-tema" id="tema-4">
-        <h3>4. Riesgos de compartir información en redes sociales</h3>
-        <div class="cl-pendiente">Explicación breve (2–4 párrafos cortos), un ejemplo de la vida diaria y una recomendación de seguridad.</div>
-      </article>
+    <p>
+      Actualmente utilizamos Internet para comunicarnos, estudiar,
+      compartir fotografías y participar en redes sociales.
+      Sin embargo, cada vez que realizamos estas actividades podemos
+      dejar información sobre nosotros. Por eso es importante aprender
+      a proteger nuestra identidad digital.
+    </p>
 
-      <div class="cl-pendiente mt-4">
-        Infografía. Guárdalo en <code>recursos/infografias/</code> con el prefijo <code>m3-</code> y enlázalo así:
-        <code>&lt;img src="../../recursos/infografias/m3-huella-digital.png" alt="Describe la imagen" class="img-fluid rounded"&gt;</code>
+    <!-- TEMA 1 -->
+    <article class="cl-tema" id="tema-1">
+      <h3>1. Datos personales y privacidad</h3>
+
+      <p>
+        Los datos personales son aquellos que permiten identificar
+        o conocer información sobre una persona. Entre ellos se
+        encuentran el nombre completo, la dirección, el número de
+        teléfono, el correo electrónico, la fecha de nacimiento,
+        las fotografías y la ubicación.
+      </p>
+
+      <p>
+        La privacidad digital consiste en mantener el control sobre
+        nuestra información personal, decidiendo qué compartimos,
+        con quién lo hacemos y cómo puede utilizarse esa información.
+      </p>
+
+      <p>
+        No toda la información debe publicarse en Internet. Algunos
+        datos pueden ser utilizados por personas desconocidas para
+        realizar engaños, suplantar identidades o contactar a alguien
+        sin su consentimiento.
+      </p>
+
+      <div class="cl-consejo">
+        <strong><i class="bi bi-lightbulb"></i> Ejemplo:</strong>
+        Publicar una fotografía donde aparece tu dirección o el
+        nombre de tu colegio puede revelar información sobre dónde
+        vives o estudias.
+        <p class="mb-0 mt-2">
+          <strong>Recomendación:</strong> Evita publicar tu dirección,
+          teléfono, documentos personales y ubicación en tiempo real.
+        </p>
       </div>
+    </article>
 
-      <div class="cl-consejo mt-4">
-        <i class="bi bi-lightbulb" aria-hidden="true"></i>
-        <p class="mb-0"><strong>Consejo de seguridad:</strong> Revisa cada cierto tiempo quién puede ver tus publicaciones y desactiva la ubicación en las fotos que subes.</p>
+    <!-- TEMA 2 -->
+    <article class="cl-tema" id="tema-2">
+      <h3>2. Huella digital</h3>
+
+      <p>
+        La huella digital es el rastro de información que dejamos
+        cuando utilizamos Internet. Se forma mediante nuestras
+        publicaciones, comentarios, fotografías, búsquedas,
+        interacciones y actividades en diferentes plataformas.
+      </p>
+
+      <p>
+        Existen dos formas principales de generar una huella digital.
+        La activa ocurre cuando compartimos información
+        voluntariamente, por ejemplo, al publicar una fotografía
+        o escribir un comentario. La pasiva se produce cuando
+        las páginas y aplicaciones recopilan ciertos datos sobre
+        nuestra actividad, como las visitas o preferencias.
+      </p>
+
+      <p>
+        Nuestra huella digital puede influir en la imagen que otras
+        personas tienen de nosotros. Una publicación puede permanecer
+        disponible, ser guardada mediante capturas de pantalla
+        o compartirse incluso después de eliminarla.
+      </p>
+
+      <div class="cl-consejo">
+        <strong><i class="bi bi-lightbulb"></i> Ejemplo:</strong>
+        Un estudiante publica comentarios ofensivos en una red social.
+        Aunque después los elimine, alguien pudo haberlos guardado
+        y compartirlos.
+        <p class="mb-0 mt-2">
+          <strong>Recomendación:</strong> Piensa antes de publicar
+          y considera cómo podría afectar ese contenido a tu imagen
+          personal y a tu futuro.
+        </p>
       </div>
-    </section>
+    </article>
 
-    <!-- ===== ACTIVIDAD ===== -->
-    <section id="actividad" class="cl-seccion" aria-labelledby="titulo-actividad">
-      <h2 class="cl-seccion-titulo" id="titulo-actividad"><i class="bi bi-controller" aria-hidden="true"></i>Actividad: ¿Qué es seguro compartir?</h2>
-      <div class="cl-pendiente">
-        Esta pregunta es un EJEMPLO que muestra cómo se conecta una actividad con la plataforma
-        (puntos, insignia y módulo completado). Reemplázala por tu actividad real en <code>actividad.js</code>.
+    <!-- TEMA 3 -->
+    <article class="cl-tema" id="tema-3">
+      <h3>3. Configuración de privacidad</h3>
+
+      <p>
+        Las configuraciones de privacidad son opciones disponibles
+        en redes sociales, aplicaciones y dispositivos que permiten
+        controlar quién puede consultar nuestra información
+        y qué permisos tienen otras personas o aplicaciones.
+      </p>
+
+      <p>
+        Aprender a utilizar estas herramientas ayuda a reducir
+        la exposición de nuestros datos y a tener mayor control
+        sobre nuestra actividad en Internet.
+      </p>
+
+      <p>Algunas medidas que podemos aplicar son:</p>
+
+      <ul>
+        <li>Configurar las cuentas como privadas cuando sea apropiado.</li>
+        <li>Limitar quién puede ver nuestras publicaciones e historias.</li>
+        <li>Revisar las solicitudes de amistad y aceptar solo personas conocidas.</li>
+        <li>Controlar quién puede etiquetarnos en fotografías.</li>
+        <li>Desactivar los permisos de ubicación que no sean necesarios.</li>
+        <li>Revisar periódicamente los permisos de las aplicaciones.</li>
+      </ul>
+
+      <div class="cl-consejo">
+        <strong><i class="bi bi-lightbulb"></i> Ejemplo:</strong>
+        Una estudiante descubre que cualquier persona puede ver
+        sus fotografías y decide cambiar la configuración de su
+        cuenta para que únicamente sus contactos aprobados puedan
+        acceder a ellas.
+        <p class="mb-0 mt-2">
+          <strong>Recomendación:</strong> Dedica unos minutos a revisar
+          las opciones de privacidad de tus redes sociales y dispositivos.
+        </p>
       </div>
-      <!-- actividad.js dibuja la actividad dentro de este contenedor -->
-      <div id="m3-actividad" class="mt-3"></div>
-    </section>
+    </article>
 
-    <!-- ===== FUENTES ===== -->
-    <section id="fuentes" class="cl-seccion" aria-labelledby="titulo-fuentes">
-      <h2 class="cl-seccion-titulo" id="titulo-fuentes"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>Fuentes y recursos</h2>
-      <div class="cl-pendiente">Fuentes consultadas en formato APA 7 y enlaces recomendados para el estudiante.</div>
-    </section>
-  </main>
+    <!-- TEMA 4 -->
+    <article class="cl-tema" id="tema-4">
+      <h3>4. Riesgos de compartir información en redes sociales</h3>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <!-- Conexión con la plataforma: SIEMPRE antes de actividad.js -->
-  <script src="../../js/puente.js"></script>
-  <script src="actividad.js"></script>
+      <p>
+        Las redes sociales permiten compartir experiencias y
+        comunicarnos con otras personas. Sin embargo, publicar
+        demasiada información puede generar situaciones que
+        comprometan nuestra seguridad y privacidad.
+      </p>
+
+      <p>Entre los principales riesgos encontramos:</p>
+
+      <ul>
+        <li>
+          <strong>Suplantación de identidad:</strong>
+          alguien utiliza nuestros datos o fotografías para hacerse
+          pasar por nosotros.
+        </li>
+        <li>
+          <strong>Acoso digital:</strong>
+          otras personas utilizan información o publicaciones
+          para molestar, amenazar o perjudicar a alguien.
+        </li>
+        <li>
+          <strong>Exposición de ubicación:</strong>
+          compartir nuestra ubicación puede revelar dónde estamos
+          o cuáles son nuestros hábitos.
+        </li>
+        <li>
+          <strong>Uso indebido de fotografías:</strong>
+          nuestras imágenes pueden descargarse y compartirse
+          sin nuestro permiso.
+        </li>
+        <li>
+          <strong>Fraudes y engaños:</strong>
+          personas desconocidas pueden utilizar información personal
+          para crear mensajes engañosos o ganar nuestra confianza.
+        </li>
+      </ul>
+
+      <div class="cl-consejo">
+        <strong><i class="bi bi-lightbulb"></i> Ejemplo:</strong>
+        Un estudiante publica que estará de vacaciones durante
+        varios días y comparte fotografías de su ubicación.
+        Esa información podría ser aprovechada por personas
+        desconocidas.
+        <p class="mb-0 mt-2">
+          <strong>Recomendación:</strong> Evita publicar tus planes,
+          ubicaciones en tiempo real o información que permita
+          conocer tus movimientos.
+        </p>
+      </div>
+    </article>
+
+    <!-- INFOGRAFÍA -->
+    <article class="cl-tema mt-4">
+      <h3>Recurso visual: Protege tu identidad digital</h3>
+
+      <p>
+        Recuerda estas cinco recomendaciones para mantener
+        una presencia digital más segura:
+      </p>
+
+      <div class="row g-3 text-center">
+        <div class="col-6 col-md">
+          <i class="bi bi-person-lock fs-1"></i>
+          <p><strong>Protege</strong><br>tus datos personales.</p>
+        </div>
+        <div class="col-6 col-md">
+          <i class="bi bi-fingerprint fs-1"></i>
+          <p><strong>Cuida</strong><br>tu huella digital.</p>
+        </div>
+        <div class="col-6 col-md">
+          <i class="bi bi-shield-lock fs-1"></i>
+          <p><strong>Configura</strong><br>tu privacidad.</p>
+        </div>
+        <div class="col-6 col-md">
+          <i class="bi bi-geo-alt fs-1"></i>
+          <p><strong>Controla</strong><br>tu ubicación.</p>
+        </div>
+        <div class="col-6 col-md">
+          <i class="bi bi-check-circle fs-1"></i>
+          <p><strong>Piensa</strong><br>antes de publicar.</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="cl-consejo mt-4">
+      <i class="bi bi-lightbulb"></i>
+      <p class="mb-0">
+        <strong>Recuerda:</strong> Tu identidad digital también
+        forma parte de quién eres. Utiliza Internet de manera
+        responsable, protege tu información y respeta la privacidad
+        de los demás.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- ACTIVIDAD -->
+  <section id="actividad" class="cl-seccion">
+    <h2 class="cl-seccion-titulo">
+      <i class="bi bi-controller"></i>
+      Actividad: ¿Qué es seguro compartir?
+    </h2>
+
+    <p>
+      Pon a prueba lo aprendido. Analiza diferentes situaciones
+      relacionadas con la privacidad y selecciona la decisión
+      más segura en cada caso.
+    </p>
+
+    <div id="m3-actividad" class="mt-3"></div>
+  </section>
+
+  <!-- FUENTES -->
+  <section id="fuentes" class="cl-seccion">
+    <h2 class="cl-seccion-titulo">
+      <i class="bi bi-journal-bookmark"></i>
+      Fuentes y recursos
+    </h2>
+
+    <p>Materiales consultados para desarrollar esta lección:</p>
+
+    <ul>
+      <li>
+        Instituto Nacional de Ciberseguridad. (2019).
+        <em>Guía de seguridad en redes sociales para familias.</em>
+        <a href="https://www.incibe.es/sites/default/files/contenidos/materiales/Campanas/is4k-guia-rrss.pdf"
+           target="_blank" rel="noopener">
+          Consultar documento
+        </a>.
+      </li>
+
+      <li>
+        Instituto Nacional de Ciberseguridad. (2017).
+        <em>Guía para uso seguro y responsable de Internet por los menores: Itinerario de mediación parental.</em>
+        <a href="https://www.incibe.es/sites/default/files/contenidos/herramientas/is4k_guia_mediacion_parental_internet.pdf"
+           target="_blank" rel="noopener">
+          Consultar documento
+        </a>.
+      </li>
+
+      <li>
+        Federal Trade Commission. (2010, 7 de octubre).
+        <em>Share with care</em> [Video].
+        YouTube.
+        <a href="https://www.youtube.com/watch?v=m_JB9mA_O3c"
+           target="_blank" rel="noopener">
+          Ver video
+        </a>.
+      </li>
+
+      <li>
+        Federal Trade Commission. (2016).
+        <em>Heads up: Stop. Think. Connect.</em>
+        <a href="https://www.govinfo.gov/app/details/GOVPUB-FT-PURL-gpo85953"
+           target="_blank" rel="noopener">
+          Consultar documento
+        </a>.
+      </li>
+    </ul>
+
+  </section>
+
+</main>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../../js/puente.js"></script>
+<script src="actividad.js"></script>
+
 </body>
 </html>
