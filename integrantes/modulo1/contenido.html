@@ -9,6 +9,11 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
   <link rel="stylesheet" href="../../css/estilos.css">
   <link rel="stylesheet" href="estilos.css">
+  
+  <!-- Estilo extra para asegurar que el acordeón muestre la "manito" -->
+  <style>
+    .accordion-button { cursor: pointer !important; }
+  </style>
 </head>
 <body class="cl-contenido cl-m1">
 
@@ -29,7 +34,7 @@
       <h2 class="cl-seccion-titulo" id="titulo-objetivos"><i class="bi bi-bullseye" aria-hidden="true"></i>Objetivos de aprendizaje</h2>
       <p class="fs-5">Al terminar este módulo podrás:</p>
       <ul class="fs-5">
-        <li><strong>Distinguir</strong> un mensaje confiable de uno fraudulento revisando remitente, enlace y lo que te piden.</li>
+        <li><strong>Distinguir</strong> un mensaje confiable de uno fraudulento revisando el remitente, el enlace y lo que te piden.</li>
         <li><strong>Leer</strong> un enlace e identificar el dominio real antes de abrirlo.</li>
         <li><strong>Reconocer</strong> las estafas más comunes entre jóvenes en Panamá: becas falsas, robo de cuentas de WhatsApp y ofertas de trabajo falsas.</li>
         <li><strong>Saber qué hacer</strong> si ya hiciste clic o compartiste un dato.</li>
@@ -39,7 +44,7 @@
     <!-- ===== LECCIÓN ===== -->
     <section id="leccion" class="cl-seccion" aria-labelledby="titulo-leccion">
       <h2 class="cl-seccion-titulo" id="titulo-leccion"><i class="bi bi-book" aria-hidden="true"></i>Lo que necesitas saber</h2>
-      <p class="text-muted mb-4">Abre cada tema para ver la explicación y los ejemplos.</p>
+      <p class="text-muted mb-4">Haz clic en cada tema para ver la explicación y los ejemplos.</p>
 
       <div class="accordion shadow-sm" id="acordeonLeccion">
 
@@ -71,7 +76,7 @@
                 </div>
               </div>
               <div class="alert alert-info border-0 mt-4 mb-0">
-                <i class="bi bi-lightbulb-fill me-2" aria-hidden="true"></i><strong>¿Sabías que…?</strong> Usar la misma contraseña para todo es un riesgo. Si alguien roba la clave de una red social, la probará en tu correo y en tus otras cuentas.
+                <i class="bi bi-lightbulb-fill me-2" aria-hidden="true"></i><strong>¿Sabías que…?</strong> Usar la misma contraseña para todo es un riesgo. Si alguien roba la clave de una red social, la probará en tu correo y en tus otras cuentas. Además, existen amenazas silenciosas como el <strong>malware</strong> (programas maliciosos) o el <strong>ransomware</strong> (que secuestra tus archivos). En la sección de infografías verás un resumen visual de estos "enemigos digitales".
               </div>
             </div>
           </div>
@@ -81,14 +86,15 @@
         <div class="accordion-item border-0 mb-3 rounded overflow-hidden">
           <h3 class="accordion-header">
             <button class="accordion-button fs-5 fw-bold collapsed bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#tema2" aria-expanded="false" aria-controls="tema2">
-              <i class="bi bi-fish text-danger me-3 fs-4" aria-hidden="true"></i> 2. Phishing: cómo funciona el engaño
+              <!-- ICONO CORREGIDO AQUÍ: Sobre de correo con alerta -->
+              <i class="bi bi-envelope-exclamation text-danger me-3 fs-4" aria-hidden="true"></i> 2. Phishing: el anzuelo del engaño
             </button>
           </h3>
           <div id="tema2" class="accordion-collapse collapse" data-bs-parent="#acordeonLeccion">
             <div class="accordion-body fs-6">
               <div class="row g-4 align-items-center">
                 <div class="col-md-7">
-                  <p>El <em>phishing</em> funciona como la pesca: el estafador lanza un anzuelo (un mensaje falso) y espera que alguien muerda. Casi siempre juega con dos emociones: el <strong>miedo</strong> ("tu cuenta será bloqueada") o la <strong>emoción</strong> ("ganaste un premio").</p>
+                  <p>El <em>phishing</em> es el <strong>anzuelo</strong>: el mensaje falso que busca asustarte o emocionarte para que hagas clic. Casi siempre juega con dos emociones: el miedo ("tu cuenta será bloqueada") o la emoción ("ganaste un premio").</p>
                   <p class="mb-2">El anzuelo puede llegar por distintos canales:</p>
                   <ul class="mb-0">
                     <li><strong>Correo electrónico:</strong> imita a bancos, tiendas o plataformas.</li>
@@ -110,9 +116,9 @@
                 <div class="cl-mensaje-remitente">
                   <i class="bi bi-whatsapp text-success" aria-hidden="true"></i> <span class="text-dark">Soporte Técnico</span> <span class="cl-ficticio ms-auto">FICTICIO</span>
                 </div>
-                <p class="mb-0 mt-2">Hola, tu cuenta fue bloqueada por actividad sospechosa. Ingresa aquí antes de que sea eliminada: <span class="m1-enlace">soporte-cuentas.net</span></p>
+                <p class="mb-0 mt-2">Hola, tu cuenta fue bloqueada por actividad sospechosa. Ingresa aquí antes de que sea eliminada: <span class="text-primary text-decoration-underline" style="cursor: not-allowed;" title="Enlace simulado con fines educativos">soporte-cuentas.net</span></p>
               </div>
-              <p class="mt-3 mb-0 text-muted small">Señales: urgencia, amenaza de perder la cuenta y un enlace que no pertenece a ninguna empresa real.</p>
+              <p class="mt-3 mb-0 text-muted small">Señales: urgencia, amenaza de perder la cuenta y un enlace que no pertenece a ninguna empresa real (hemos desactivado el clic en este enlace falso por seguridad).</p>
             </div>
           </div>
         </div>
@@ -121,14 +127,14 @@
         <div class="accordion-item border-0 mb-3 rounded overflow-hidden">
           <h3 class="accordion-header">
             <button class="accordion-button fs-5 fw-bold collapsed bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#tema3" aria-expanded="false" aria-controls="tema3">
-              <i class="bi bi-person-bounding-box text-warning me-3 fs-4" aria-hidden="true"></i> 3. Suplantación de identidad
+              <i class="bi bi-person-bounding-box text-warning me-3 fs-4" aria-hidden="true"></i> 3. Suplantación: el disfraz
             </button>
           </h3>
           <div id="tema3" class="accordion-collapse collapse" data-bs-parent="#acordeonLeccion">
             <div class="accordion-body fs-6">
               <div class="row g-4 align-items-center">
                 <div class="col-md-7">
-                  <p>Suplantar es hacerse pasar por otra persona. Ocurre de dos formas:</p>
+                  <p>Mientras que el phishing es el mensaje, la <strong>suplantación de identidad</strong> es el disfraz: el atacante se hace pasar por tu banco o por un amigo tuyo. Ocurre de dos formas:</p>
                   <ul>
                     <li><strong>Cuenta robada:</strong> el atacante entra a la cuenta real de tu amigo y te escribe desde ahí. Por eso el mensaje parece auténtico.</li>
                     <li><strong>Perfil clonado:</strong> crean una cuenta nueva con la misma foto y un nombre casi igual (por ejemplo, <em>andrea.rios_</em> en lugar de <em>andrea.rios</em>).</li>
@@ -212,13 +218,13 @@
               <div class="row g-4 align-items-center">
                 <div class="col-md-7">
                   <p>Le pasa a cualquiera, incluso a adultos con experiencia. Sentir vergüenza solo hace perder tiempo: <strong>mientras antes actúes, menos daño pueden hacer</strong>.</p>
-                  <ol class="mb-0">
-                    <li><strong>Cambia la contraseña</strong> de la cuenta afectada desde la app oficial, y la de cualquier otra cuenta donde usabas la misma.</li>
-                    <li><strong>Activa la verificación en dos pasos</strong> en WhatsApp, Instagram y tu correo.</li>
-                    <li><strong>Si diste datos de una tarjeta</strong>, avisa a un adulto y llamen al número del reverso para bloquearla.</li>
-                    <li><strong>Avisa a tus contactos</strong> si te robaron una cuenta, para que ellos no caigan.</li>
-                    <li><strong>Reporta el mensaje</strong> en la app (Reportar / Bloquear) y no lo reenvíes.</li>
-                  </ol>
+                  <ul class="list-unstyled mb-0">
+                    <li class="mb-3"><i class="bi bi-key-fill text-primary me-2 fs-5"></i> <strong>Cambia la contraseña</strong> de la cuenta afectada desde la app oficial, y la de cualquier otra cuenta donde usabas la misma.</li>
+                    <li class="mb-3"><i class="bi bi-shield-check text-success me-2 fs-5"></i> <strong>Activa la verificación en dos pasos</strong> en WhatsApp, Instagram y tu correo.</li>
+                    <li class="mb-3"><i class="bi bi-credit-card-fill text-danger me-2 fs-5"></i> <strong>Si diste datos de una tarjeta</strong>, avisa a un adulto y llamen al número del reverso para bloquearla.</li>
+                    <li class="mb-3"><i class="bi bi-megaphone-fill text-warning me-2 fs-5"></i> <strong>Avisa a tus contactos</strong> si te robaron una cuenta, para que ellos no caigan.</li>
+                    <li><i class="bi bi-flag-fill text-secondary me-2 fs-5"></i> <strong>Reporta el mensaje</strong> en la app (Reportar / Bloquear) y no lo reenvíes.</li>
+                  </ul>
                 </div>
                 <div class="col-md-5">
                   <figure class="m1-figura">
@@ -301,20 +307,20 @@
 
     <!-- ===== ACTIVIDAD ===== -->
     <section id="actividad" class="cl-seccion" aria-labelledby="titulo-actividad">
-  <h2 class="cl-seccion-titulo" id="titulo-actividad"><i class="bi bi-joystick" aria-hidden="true"></i>Actividad: ¿Confiable o fraude?</h2>
-  <p class="fs-5 mb-4">Pon a prueba tu criterio en dos modos. Las preguntas están hechas para hacerte dudar: lee con calma antes de responder.</p>
+      <h2 class="cl-seccion-titulo" id="titulo-actividad"><i class="bi bi-joystick" aria-hidden="true"></i>Actividad: ¿Confiable o fraude?</h2>
+      <p class="fs-5 mb-4">Pon a prueba tu criterio en dos modos. Las preguntas están hechas para hacerte dudar: lee con calma antes de responder.</p>
 
-  <!-- La actividad se dibuja aquí -->
-  <div id="m1-actividad" class="mt-4 p-4 rounded bg-white border shadow-sm"></div>
-</section>
+      <!-- La actividad se dibuja aquí -->
+      <div id="m1-actividad" class="mt-4 p-4 rounded bg-white border shadow-sm"></div>
+    </section>
 
     <!-- ===== FUENTES ===== -->
     <section id="fuentes" class="cl-seccion" aria-labelledby="titulo-fuentes">
       <h2 class="cl-seccion-titulo" id="titulo-fuentes"><i class="bi bi-journal-bookmark" aria-hidden="true"></i>Fuentes y recursos</h2>
       <ul class="fs-6">
-        <!-- Verificar cada URL abriéndola antes de entregar -->
-        <li>INCIBE. (s. f.). <em>Internet Segura for Kids (IS4K)</em>. Instituto Nacional de Ciberseguridad de España. https://www.is4k.es</li>
-        <li>CSIRT Panamá. (s. f.). <em>Alertas y recomendaciones de seguridad</em>. Autoridad Nacional para la Innovación Gubernamental. [agregar URL verificada]</li>
+        <li>Autoridad Nacional para la Innovación Gubernamental (AIG). (s. f.). <em>CSIRT Panamá</em>. https://aig.gob.pa/csirt/</li>
+        <li>Fortinet. (s. f.). <em>Los 20 tipos más comunes de ciberataques</em>. https://www.fortinet.com/lat/resources/cyberglossary/types-of-cyber-attacks</li>
+        <li>Ready.gov. (s. f.). <em>Ataque cibernético</em>. https://www.ready.gov/es/ataque-cibernetico</li>
         <li>Google. (s. f.). <em>Phishing Quiz</em>. https://phishingquiz.withgoogle.com/</li>
       </ul>
       <p class="small text-muted mb-0">Todos los mensajes, nombres y enlaces de las actividades son ficticios y se usan solo con fines educativos.</p>
