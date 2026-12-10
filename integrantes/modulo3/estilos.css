@@ -4,13 +4,421 @@
    Integrante 3 — Privacidad y recursos
    ============================================================= */
 
-/* Destacados del módulo */
+/* DESTACADOS */
 .m3-destacado {
   color: var(--cl-color);
   font-weight: 600;
 }
 
-/* Tarjetas de recomendaciones */
+.m3-introduccion {
+  margin-bottom: 1.4rem;
+  line-height: 1.7;
+}
+
+/* =============================================================
+   OBJETIVOS
+   ============================================================= */
+
+.m3-objetivos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.m3-objetivo-card {
+  background: #fff;
+  border: 1px solid var(--cl-color-suave);
+  border-radius: 15px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.m3-objetivo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.m3-objetivo-icono {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--cl-color-suave);
+  color: var(--cl-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  margin-bottom: 0.3rem;
+}
+
+.m3-objetivo-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.m3-objetivo-card p {
+  margin: 0;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* =============================================================
+   INTRODUCCIÓN DE LA LECCIÓN
+   ============================================================= */
+
+.m3-intro-leccion {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.4rem;
+  margin: 1.2rem 0 1.8rem;
+  background: var(--cl-color-suave);
+  border-radius: 15px;
+}
+
+.m3-intro-icono {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--cl-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+}
+
+.m3-intro-leccion h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.m3-intro-leccion p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* =============================================================
+   TARJETAS DE LOS TEMAS
+   ============================================================= */
+
+.m3-temas {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.m3-tema-card {
+  background: #fff;
+  border: 1px solid var(--cl-color-suave);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.m3-tema-card > p {
+  line-height: 1.75;
+  color: #444;
+  margin-bottom: 1rem;
+}
+
+.m3-tema-encabezado {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--cl-color-suave);
+}
+
+.m3-tema-icono {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cl-color-suave);
+  color: var(--cl-color);
+  font-size: 1.8rem;
+}
+
+.m3-tema-numero {
+  display: block;
+  color: var(--cl-color);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin-bottom: 0.2rem;
+}
+
+.m3-tema-encabezado h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* =============================================================
+   CONCEPTOS DESTACADOS
+   ============================================================= */
+
+.m3-concepto {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1.1rem;
+  margin: 1.2rem 0;
+  background: var(--cl-color-suave);
+  border-radius: 12px;
+}
+
+.m3-concepto > i {
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  color: var(--cl-color);
+}
+
+.m3-concepto strong {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.m3-concepto p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* =============================================================
+   EJEMPLOS Y RECOMENDACIONES
+   ============================================================= */
+
+.m3-ejemplo-card {
+  padding: 1.2rem;
+  margin-top: 1.3rem;
+  border: 1px solid var(--cl-color-suave);
+  border-radius: 13px;
+  background: #fafafa;
+}
+
+.m3-ejemplo-titulo {
+  color: var(--cl-color);
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+}
+
+.m3-ejemplo-titulo i {
+  margin-right: 0.3rem;
+  font-size: 1.1rem;
+}
+
+.m3-ejemplo-card > p {
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+.m3-recomendacion {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.9rem;
+  border-radius: 10px;
+  background: var(--cl-color-suave);
+}
+
+.m3-recomendacion > i {
+  flex-shrink: 0;
+  color: var(--cl-color);
+  font-size: 1.2rem;
+  margin-top: 0.1rem;
+}
+
+.m3-recomendacion strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.m3-recomendacion p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* =============================================================
+   HUELLA DIGITAL
+   ============================================================= */
+
+.m3-huellas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.3rem 0;
+}
+
+.m3-huella-item {
+  padding: 1.2rem;
+  border: 1px solid var(--cl-color-suave);
+  border-radius: 13px;
+  background: #fafafa;
+}
+
+.m3-huella-icono {
+  color: var(--cl-color);
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.m3-huella-item h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.m3-huella-item p {
+  line-height: 1.6;
+  margin-bottom: 0.8rem;
+}
+
+.m3-huella-ejemplo {
+  display: inline-block;
+  padding: 0.35rem 0.65rem;
+  border-radius: 20px;
+  background: var(--cl-color-suave);
+  color: var(--cl-color);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* =============================================================
+   CONFIGURACIÓN DE PRIVACIDAD
+   ============================================================= */
+
+.m3-lista-titulo {
+  font-weight: 700;
+  margin-top: 1.2rem;
+}
+
+.m3-medidas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+
+.m3-medida {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.9rem;
+  border: 1px solid var(--cl-color-suave);
+  border-radius: 11px;
+  background: #fafafa;
+  line-height: 1.5;
+}
+
+.m3-medida i {
+  color: var(--cl-color);
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* =============================================================
+   RIESGOS DIGITALES
+   ============================================================= */
+
+.m3-riesgos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+
+.m3-riesgo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--cl-color-suave);
+  border-radius: 11px;
+  background: #fafafa;
+}
+
+.m3-riesgo > i {
+  flex-shrink: 0;
+  color: var(--cl-color);
+  font-size: 1.4rem;
+}
+
+.m3-riesgo strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.m3-riesgo p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* =============================================================
+   RECORDATORIO FINAL
+   ============================================================= */
+
+.m3-recordatorio {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.3rem;
+  margin-top: 1.5rem;
+  border-radius: 14px;
+  background: var(--cl-color-suave);
+}
+
+.m3-recordatorio > i {
+  flex-shrink: 0;
+  font-size: 1.8rem;
+  color: var(--cl-color);
+}
+
+.m3-recordatorio strong {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.m3-recordatorio p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* =============================================================
+   INFOGRAFÍA
+   ============================================================= */
+
+.m3-infografia-contenedor {
+  margin-top: 1.3rem;
+  padding: 1rem;
+  border: 1px solid var(--cl-color-suave);
+  border-radius: 14px;
+  background: #fafafa;
+}
+
+.m3-infografia {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+/* =============================================================
+   RECURSOS Y RECOMENDACIONES GENERALES
+   ============================================================= */
+
 .m3-recomendaciones {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -18,7 +426,7 @@
   margin-top: 1.5rem;
 }
 
-.m3-recomendacion {
+.m3-recomendacion-card {
   padding: 1.2rem;
   border: 1px solid var(--cl-color-suave);
   border-radius: 12px;
@@ -27,45 +435,90 @@
   height: 100%;
 }
 
-.m3-recomendacion i {
+.m3-recomendacion-card i {
   display: block;
   color: var(--cl-color);
   font-size: 2rem;
   margin-bottom: 0.7rem;
 }
 
-.m3-recomendacion h3 {
-  font-size: 1.05rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
+/* =============================================================
+   RESPONSIVE
+   ============================================================= */
 
-/* Bloques de ejemplo */
-.m3-ejemplo {
-  padding: 1rem;
-  margin: 1rem 0;
-  border-left: 4px solid var(--cl-color);
-  border-radius: 8px;
-  background-color: var(--cl-color-suave);
-}
-
-/* Imágenes e infografía */
-.m3-infografia {
-  display: block;
-  width: 100%;
-  max-width: 850px;
-  height: auto;
-  margin: 1.5rem auto;
-  border-radius: 12px;
-}
-
-/* Adaptación para pantallas pequeñas */
-@media (max-width: 576px) {
-  .m3-recomendaciones {
+@media (max-width: 768px) {
+  .m3-objetivos-grid {
     grid-template-columns: 1fr;
   }
 
-  .m3-recomendacion {
+  .m3-medidas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .m3-tema-card {
     padding: 1rem;
   }
+
+  .m3-tema-encabezado {
+    gap: 0.7rem;
+  }
+
+  .m3-tema-encabezado h3 {
+    font-size: 1.1rem;
+  }
+
+  .m3-tema-icono {
+    width: 46px;
+    height: 46px;
+    font-size: 1.5rem;
+  }
+
+  .m3-huellas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .m3-intro-leccion {
+    padding: 1rem;
+    gap: 0.7rem;
+  }
+
+  .m3-intro-icono {
+    width: 42px;
+    height: 42px;
+    font-size: 1.4rem;
+  }
+
+  .m3-recordatorio {
+    padding: 1rem;
+  }
+}
+
+/* =============================================================
+   ACTIVIDAD INTERACTIVA - GENIALLY
+   ============================================================= */
+
+.m3-genially-contenedor {
+  width: 100%;
+  margin-top: 1.3rem;
+}
+
+.m3-genially-responsive {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f4f6f9;
+}
+
+.m3-genially-responsive iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
