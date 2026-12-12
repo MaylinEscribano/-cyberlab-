@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="../../css/estilos.css">
   <link rel="stylesheet" href="estilos.css">
   
-  <!-- Estilo extra para asegurar que el acordeón muestre la "manito" -->
   <style>
     .accordion-button { cursor: pointer !important; }
   </style>
@@ -24,7 +23,10 @@
         <li><a href="#objetivos">Objetivos</a></li>
         <li><a href="#leccion">Lección</a></li>
         <li><a href="#infografias">Infografías</a></li>
+        <li><a href="#compromiso">Autoevaluación</a></li>
+        <li><a href="#analizador">Analizador</a></li>
         <li><a href="#actividad">Actividad</a></li>
+        <li><a href="#glosario">Glosario</a></li>
         <li><a href="#fuentes">Fuentes</a></li>
       </ol>
     </nav>
@@ -86,7 +88,6 @@
         <div class="accordion-item border-0 mb-3 rounded overflow-hidden">
           <h3 class="accordion-header">
             <button class="accordion-button fs-5 fw-bold collapsed bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#tema2" aria-expanded="false" aria-controls="tema2">
-              <!-- ICONO CORREGIDO AQUÍ: Sobre de correo con alerta -->
               <i class="bi bi-envelope-exclamation text-danger me-3 fs-4" aria-hidden="true"></i> 2. Phishing: el anzuelo del engaño
             </button>
           </h3>
@@ -309,6 +310,60 @@
       </div>
     </section>
 
+    <!-- ===== AUTOEVALUACIÓN ===== -->
+    <section id="compromiso" class="cl-seccion bg-light border-0" style="background-color: var(--cl-color-suave) !important;">
+      <div class="p-4 rounded">
+        <h3 class="h5 fw-bold mb-3"><i class="bi bi-check2-square me-2"></i>Mi compromiso de agente digital</h3>
+        <p>Marca las acciones que te comprometes a hacer de ahora en adelante:</p>
+        <div class="form-check mb-2 fs-5">
+          <input class="form-check-input" type="checkbox" id="check1">
+          <label class="form-check-label" for="check1">Revisaré siempre el dominio de los enlaces antes de hacer clic.</label>
+        </div>
+        <div class="form-check mb-2 fs-5">
+          <input class="form-check-input" type="checkbox" id="check2">
+          <label class="form-check-label" for="check2">No compartiré mis contraseñas ni códigos de verificación con nadie.</label>
+        </div>
+        <div class="form-check mb-2 fs-5">
+          <input class="form-check-input" type="checkbox" id="check3">
+          <label class="form-check-label" for="check3">Si recibo un mensaje sospechoso, entraré a la app oficial en vez de usar el enlace.</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ANALIZADOR DE ENLACES INTERACTIVO ===== -->
+    <section id="analizador" class="cl-seccion" aria-labelledby="titulo-analizador">
+      <h2 class="cl-seccion-titulo" id="titulo-analizador"><i class="bi bi-search" aria-hidden="true"></i>Laboratorio: Analizador de Enlaces</h2>
+      <p class="fs-5 mb-4">Escribe un enlace inventado o usa uno de los ejemplos para descubrir el dominio real y las banderas rojas. <strong>(No te conecta a Internet, es solo un simulador seguro)</strong>.</p>
+      
+      <div class="p-4 bg-light rounded border shadow-sm">
+        <div class="input-group mb-3">
+          <span class="input-group-text bg-dark text-white"><i class="bi bi-link-45deg"></i></span>
+          <input type="text" id="m1-input-enlace" class="form-control form-control-lg" placeholder="Ej: http://banco-general.actualizacion.xyz" aria-label="Escribe un enlace falso">
+          <button class="btn btn-cl-modulo px-4 fw-bold" type="button" id="m1-btn-analizar">Analizar Enlace</button>
+        </div>
+        
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <span class="text-muted small w-100">Ejemplos rápidos:</span>
+          <button class="btn btn-sm btn-outline-secondary m1-ejemplo-btn" data-url="http://banco-general.actualizacion.xyz">Enlace .xyz</button>
+          <button class="btn btn-sm btn-outline-secondary m1-ejemplo-btn" data-url="https://bancogeneral.com.pa/login">Enlace Oficial</button>
+          <button class="btn btn-sm btn-outline-secondary m1-ejemplo-btn" data-url="http://netfl1x-premios.top">Enlace con números</button>
+        </div>
+
+        <!-- Aquí se muestran los resultados -->
+        <div id="m1-resultado-analisis" class="d-none">
+          <h4 class="h5 fw-bold mb-3">Resultados del Análisis:</h4>
+          <div class="mb-3">
+            <span class="text-muted small fw-bold text-uppercase">El dominio real es:</span>
+            <div id="m1-dominio-real" class="fs-4 fw-bold text-primary font-monospace mt-1"></div>
+          </div>
+          <div id="m1-banderas-rojas" class="alert alert-danger border-0 shadow-sm">
+            <h5 class="alert-heading fw-bold fs-6"><i class="bi bi-exclamation-triangle-fill me-2"></i>Banderas rojas detectadas:</h5>
+            <ul id="m1-lista-banderas" class="mb-0 fs-5"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== ACTIVIDAD ===== -->
     <section id="actividad" class="cl-seccion" aria-labelledby="titulo-actividad">
       <h2 class="cl-seccion-titulo" id="titulo-actividad"><i class="bi bi-joystick" aria-hidden="true"></i>Actividad: ¿Confiable o fraude?</h2>
@@ -317,6 +372,85 @@
       <!-- La actividad se dibuja aquí -->
       <div id="m1-actividad" class="mt-4 p-4 rounded bg-white border shadow-sm"></div>
     </section>
+
+ <!-- ===== GLOSARIO ===== -->
+<section id="glosario" class="cl-seccion" aria-labelledby="titulo-glosario">
+  <h2 class="cl-seccion-titulo" id="titulo-glosario"><i class="bi bi-journal-text" aria-hidden="true"></i>Glosario de Términos</h2>
+  <p class="text-muted mb-4">¿Olvidaste qué significa algo? Aquí tienes las definiciones rápidas de los términos que usamos en este módulo.</p>
+  
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">Phishing:</strong> El "anzuelo" de los estafadores. Es un mensaje falso que te asusta (ej. "bloquearemos tu cuenta") o te emociona (ej. "ganaste un premio") para que hagas clic y entregues tus datos.
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">Malware:</strong> Programa malicioso que se mete en tu celular o computadora para dañarla, espiar lo que haces o robarte información.
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">Ransomware:</strong> Un tipo de malware que "secuestra" tus archivos: los bloquea y te pide dinero (un rescate) para devolvértelos.
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">Dominio:</strong> La dirección real de una página web. En <code>www.colegio.edu.pa</code>, el dominio es <code>colegio.edu.pa</code>. Es lo que está justo antes de la extensión (.com, .pa). ¡Fíjate bien ahí, porque los estafadores usan dominios parecidos!
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">Suplantación de identidad:</strong> Cuando un estafador se hace pasar por otra persona. Puede ser robando la cuenta de WhatsApp de un amigo o creando un perfil falso con su foto.
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">Smishing:</strong> Es el phishing que llega por mensaje de texto (SMS). El clásico mensaje de "tu paquete está retenido, paga aquí para liberarlo".
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">Vishing:</strong> Es el phishing que llega por llamada telefónica. Alguien se hace pasar por el banco o por soporte técnico de tu compañía para asustarte y sacarte datos.
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">Ingeniería social:</strong> El truco de convencerte de hacer algo por tu cuenta (instalar una app, abrir un archivo o dar un código). No hackean el celular, te "hackean" a ti con engaños.
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">Perfil clonado:</strong> Una cuenta falsa que copia la foto y el nombre de alguien real. A veces le ponen un guion o un puntito de más al nombre para que no notes la diferencia.
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">Verificación en dos pasos (2FA):</strong> Ponerle un "doble candado" a tu cuenta. Además de tu contraseña, necesitas un código extra que llega a tu celular. Así, aunque te roben la clave, no pueden entrar.
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">Enlace acortado:</strong> Un enlace corto (como los de bit.ly) que esconde la dirección real. Como no sabes a dónde lleva realmente, es mejor no tocarlo.
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">El candado (HTTPS):</strong> El candadito en la barra del navegador. Ojo: solo significa que la conexión es privada, NO que sea una página segura. Las páginas de estafa también tienen candado.
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">.gob.pa:</strong> La terminación que usan los sitios oficiales del Gobierno de Panamá. Si un trámite dice ser del Estado pero su dirección no termina así, es falso.
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-3 border rounded bg-light h-100">
+        <strong class="text-primary">Ciberseguridad:</strong> Son todos los hábitos y trucos que usas para proteger tus cuentas, tus contraseñas y tu celular cuando navegas en Internet.
+      </div>
+    </div>
+  </div>
+</section>
 
     <!-- ===== FUENTES ===== -->
     <section id="fuentes" class="cl-seccion" aria-labelledby="titulo-fuentes">

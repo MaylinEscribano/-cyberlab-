@@ -446,4 +446,84 @@
   }
 
   mostrarMenu();
+
+  /* ---------- Lógica del Analizador de Enlaces (Módulo 1) ---------- */
+  const inputEnlace = document.getElementById('m1-input-enlace');
+  const btnAnalizar = document.getElementById('m1-btn-analizar');
+  const resultadoAnalisis = document.getElementById('m1-resultado-analisis');
+  const dominioRealDiv = document.getElementById('m1-dominio-real');
+  const listaBanderas = document.getElementById('m1-lista-banderas');
+
+  if (btnAnalizar) {
+    const botonesEjemplo = document.querySelectorAll('.m1-ejemplo-btn');
+    
+    botonesEjemplo.forEach(btn => {
+      btn.addEventListener('click', () => {
+        inputEnlace.value = btn.getAttribute('data-url');
+        btnAnalizar.click();
+      });
+    });
+
+    btnAnalizar.addEventListener('click', () => {
+      let url = inputEnlace.value.trim().toLowerCase();
+      if (!url) return;
+
+      let dominioCompleto = url.replace(/^https?:\/\//, '').split('/')[0];
+      let partes = dominioCompleto.split('.');
+      let dominioReal = "";
+      let banderas = [];
+
+      if (partes.length >= 2) {
+        const TLDs = ['com', 'org', 'net', 'edu', 'gob', 'gov', 'mil', 'info', 'biz'];
+        if (partes.length > 2) {
+           const penultimo = partes[partes.length - 2];
+           if (TLDs.includes(penultimo)) {
+               dominioReal = partes.slice(-3).join('.');
+           } else {
+               dominioReal = partes.slice(-2).join('.');
+           }
+        } else {
+            dominioReal = dominioCompleto;
+        }
+
+        // Analizar banderas
+        if (dominioCompleto.includes('.xyz') || dominioCompleto.includes('.top') || dominioCompleto.includes('.site') || dominioCompleto.includes('.online')) {
+          banderas.push("Usa una extensión de dominio muy común en estafas (.xyz, .top, .site).");
+        }
+        if (/[0-9]/.test(dominioCompleto.split('.')[0])) {
+           banderas.push("El nombre del sitio contiene números en lugar de letras (ej. netfl1x).");
+        }
+        if (url.includes('actualizacion') || url.includes('seguridad') || url.includes('premios') || url.includes('login')) {
+           banderas.push("Usa palabras de urgencia o engaño en la dirección web (seguridad, premios, login).");
+        }
+        if (partes.length > 3) {
+           banderas.push("Tiene demasiados puntos. Probablemente están ocultando el dominio real con subdominios falsos.");
+        }
+        if (!url.startsWith('https://') && url !== '') {
+           banderas.push("No usa el protocolo de seguridad HTTPS.");
+        }
+      } else {
+        dominioReal = "Enlace inválido o incompleto.";
+      }
+
+      resultadoAnalisis.classList.remove('d-none');
+      dominioRealDiv.textContent = dominioReal;
+      
+      listaBanderas.innerHTML = ''; 
+      if (banderas.length === 0) {
+        document.getElementById('m1-banderas-rojas').className = 'alert alert-success border-0 shadow-sm';
+        document.querySelector('#m1-banderas-rojas h5').innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Sin banderas rojas evidentes';
+        listaBanderas.innerHTML = '<li>El enlace parece seguro, pero recuerda verificar siempre entrando desde la app oficial.</li>';
+      } else {
+        document.getElementById('m1-banderas-rojas').className = 'alert alert-danger border-0 shadow-sm';
+        document.querySelector('#m1-banderas-rojas h5').innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2"></i>Banderas rojas detectadas:';
+        banderas.forEach(bandera => {
+          const li = document.createElement('li');
+          li.textContent = bandera;
+          listaBanderas.appendChild(li);
+        });
+      }
+    });
+  }
+
 })();
